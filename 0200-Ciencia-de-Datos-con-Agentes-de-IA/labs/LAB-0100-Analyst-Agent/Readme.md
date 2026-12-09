@@ -1,4 +1,4 @@
-# Laboratorio 0200-01: Análisis de operaciones bancarias con el Agente Analista
+# Laboratorio  Análisis de operaciones bancarias con el Agente Analista
 
 **Duración estimada:** 30-40 minutos  
 **Herramientas:** Microsoft Excel con Copilot y Microsoft 365 Copilot (Agente Analista)

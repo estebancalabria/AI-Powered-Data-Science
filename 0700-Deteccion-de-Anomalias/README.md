@@ -23,10 +23,6 @@ Una anomalía es una observación o comportamiento que se aparta de un patrón e
 
 La IA puede ayudar a describir patrones, comparar segmentos y explicar observaciones marcadas por reglas estadísticas. Hay que validar el período de referencia, la segmentación, las transformaciones y los umbrales, así como evaluar falsos positivos y falsos negativos. La interpretación final corresponde a especialistas y procesos autorizados.
 
-## Laboratorios
-
-Las prácticas se incorporarán posteriormente. La detección de transacciones inusuales es un caso propuesto; no se incluyen datos ni resultados de ejecución.
-
 ## Conceptos clave
 
 **Anomalía**, **valor atípico**, **distribución**, **Z-score**, **IQR**, **umbral**, **falso positivo** y **revisión profesional**.

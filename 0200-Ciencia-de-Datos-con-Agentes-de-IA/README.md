@@ -27,10 +27,6 @@ Microsoft 365 Copilot incluye el Agente Analista como una experiencia orientada 
 
 La IA se utiliza para proponer y ejecutar —solo cuando la capacidad esté disponible y verificada— análisis exploratorios sobre datos autorizados, explicar los pasos y sugerir preguntas de seguimiento. Se verifica cada cifra contra la fuente y el procedimiento, y no se introducen datos financieros sensibles o restringidos en servicios que no estén aprobados por la institución.
 
-## Laboratorios
-
-Las prácticas se incorporarán posteriormente. Esta sección no describe ejercicios ni resultados de ejecución.
-
 ## Conceptos clave
 
 **LLM**, **Agente Analista**, **análisis ejecutado**, **pregunta exploratoria**, **inspección de código**, **validación**, **privacidad** y **reproducibilidad**.

@@ -24,10 +24,6 @@ La clasificación es una tarea supervisada cuyo resultado es una categoría. En 
 
 La IA puede asistir en la formulación del objetivo, proponer features y explicar métricas o patrones de error. Se debe comprobar que las variables estén disponibles en el escenario de uso, que no filtren la respuesta y que la evaluación refleje la población pertinente. Titanic es un ejemplo didáctico, no una base para decisiones actuales.
 
-## Laboratorios
-
-Las prácticas se incorporarán posteriormente. Titanic es el caso principal propuesto; no se incluye aquí un dataset, un laboratorio completo ni resultados de ejecución.
-
 ## Conceptos clave
 
 **Clasificación binaria**, **feature**, **variable objetivo**, **matriz de confusión**, **accuracy**, **precision**, **recall** y **fuga de información**.

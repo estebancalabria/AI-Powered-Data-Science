@@ -25,10 +25,6 @@ El análisis apoya decisiones cuando conecta una pregunta relevante con evidenci
 
 Como actividad integradora, la IA puede ayudar a descomponer un problema, proponer preguntas y técnicas, señalar brechas de datos y organizar una recomendación preliminar. El grupo debe contrastar cada sugerencia con la evidencia, las reglas institucionales y el conocimiento profesional; no se aceptan conclusiones no verificadas ni decisiones delegadas automáticamente al asistente.
 
-## Laboratorios
-
-Las prácticas se incorporarán posteriormente. La actividad integradora se definirá al preparar los laboratorios; aquí no se inventan datos, ejercicios ni resultados.
-
 ## Conceptos clave
 
 **Problema de negocio**, **pregunta analítica**, **evidencia**, **técnica apropiada**, **incertidumbre**, **recomendación** y **validación profesional**.

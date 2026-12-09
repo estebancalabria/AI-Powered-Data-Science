@@ -25,10 +25,6 @@ Machine Learning (aprendizaje automático) reúne métodos que ajustan modelos a
 
 La IA puede ayudar a precisar el objetivo, identificar posibles features, proponer un flujo y explicar métricas o código. Sus propuestas deben contrastarse con el diseño de evaluación, el contexto temporal y las reglas de negocio. La selección final y la comprobación de fuga, sesgo y generalización requieren criterio profesional.
 
-## Laboratorios
-
-Las prácticas se incorporarán posteriormente. Esta sección no describe ejercicios ni resultados de ejecución.
-
 ## Conceptos clave
 
 **Aprendizaje supervisado**, **no supervisado**, **features**, **variable objetivo**, **entrenamiento**, **prueba**, **sobreajuste** y **pipeline**.

@@ -1,8 +1,20 @@
+| Módulo | Título | Duración |
+|---|---|---:|
+| 0100 | Introducción a Ciencia de Datos | 30 minutos |
+| 0200 | Ciencia de Datos con Agentes de IA | 50 minutos |
+| 0300 | Análisis Exploratorio de Datos | 70 minutos |
+| 0400 | Machine Learning | 60 minutos |
+| 0500 | Clasificación | 60 minutos |
+| 0600 | Regresión | 50 minutos |
+| 0700 | Detección de Anomalías | 45 minutos |
+| 0800 | Limpieza y Calidad de Datos | 55 minutos |
+| 0900 | Toma de Decisiones | 60 minutos |
+
 # Planificación de clase
 
-Plan de referencia para una capacitación en vivo de **8 horas**. Los bloques siguen el orden pedagógico del curso; no se asignan horarios exactos ni duración definitiva por módulo. Las actividades son previstas, no laboratorios desarrollados.
+Plan de referencia para una capacitación en vivo de **8 horas (480 minutos)**. Los bloques siguen el orden pedagógico del curso y utilizan duraciones amplias, sin subdividir las actividades en intervalos breves. Las actividades son previstas.
 
-## 0100 - Introducción a Ciencia de Datos
+## 0100 - Introducción a Ciencia de Datos (30 minutos)
 
 - **Objetivo didáctico:** establecer un lenguaje común sobre el proceso de ciencia de datos y relacionarlo con preguntas de negocio.
 - **Mensaje conceptual del instructor:** el análisis parte del problema y del contexto; EDA y Machine Learning responden propósitos diferentes.
@@ -11,7 +23,7 @@ Plan de referencia para una capacitación en vivo de **8 horas**. Los bloques si
 - **Instrucciones operativas:** recoger ejemplos de problemas del grupo sin compartir información sensible; clasificarlos como preguntas descriptivas, predictivas u otras.
 - **Observaciones para el instructor:** conectar con experiencia previa en estadística y análisis; aclarar que no toda pregunta necesita un modelo.
 
-## 0200 - Ciencia de Datos con Agentes de IA
+## 0200 - Ciencia de Datos con Agentes de IA (50 minutos)
 
 - **Objetivo didáctico:** entender dónde puede asistir la IA y cómo diferenciar una respuesta generada de un análisis basado en datos.
 - **Mensaje conceptual del instructor:** la herramienta puede asistir, pero la evidencia, los pasos y las limitaciones deben poder revisarse.
@@ -20,7 +32,7 @@ Plan de referencia para una capacitación en vivo de **8 horas**. Los bloques si
 - **Instrucciones operativas:** confirmar antes de clase acceso, licencia, políticas y funciones del Agente Analista; utilizar solo datos permitidos. Mostrar únicamente funciones verificadas y revisar código si la experiencia lo expone.
 - **Observaciones para el instructor:** no prometer disponibilidad de Python, bibliotecas ni exportación de código; disponer de una explicación conceptual alternativa si una función no está habilitada.
 
-## 0300 - Análisis Exploratorio de Datos
+## 0300 - Análisis Exploratorio de Datos (70 minutos)
 
 - **Objetivo didáctico:** leer resúmenes y visualizaciones para conocer estructura, distribuciones y relaciones.
 - **Mensaje conceptual del instructor:** una observación exploratoria genera preguntas; correlación no basta para demostrar causalidad.
@@ -29,7 +41,7 @@ Plan de referencia para una capacitación en vivo de **8 horas**. Los bloques si
 - **Instrucciones operativas:** preparar con antelación una copia autorizada del dataset y verificar columnas, procedencia y formato. Si no está disponible, explicar el flujo con un ejemplo conceptual, sin inventar resultados.
 - **Observaciones para el instructor:** diferenciar hallazgos descriptivos de explicaciones; discutir cómo valores extremos o faltantes afectan resúmenes.
 
-## 0400 - Machine Learning
+## 0400 - Machine Learning (60 minutos)
 
 - **Objetivo didáctico:** comprender el flujo de ML y los conceptos de objetivo, features, entrenamiento, prueba y evaluación.
 - **Mensaje conceptual del instructor:** el desempeño debe estimarse con datos no usados para entrenar; la calidad de la preparación afecta la validez.
@@ -38,7 +50,7 @@ Plan de referencia para una capacitación en vivo de **8 horas**. Los bloques si
 - **Instrucciones operativas:** dibujar el flujo de datos y marcar dónde se separan conjuntos; posponer el detalle de limpieza para el módulo 0800.
 - **Observaciones para el instructor:** explicar sobreajuste y fuga de información sin convertir la introducción en un curso de programación.
 
-## 0500 - Clasificación
+## 0500 - Clasificación (60 minutos)
 
 - **Objetivo didáctico:** interpretar clasificación binaria y sus métricas con el caso de supervivencia.
 - **Mensaje conceptual del instructor:** elegir una métrica exige considerar clases, umbral y consecuencias de falsos positivos y falsos negativos.
@@ -47,7 +59,7 @@ Plan de referencia para una capacitación en vivo de **8 horas**. Los bloques si
 - **Instrucciones operativas:** verificar disponibilidad y definiciones de variables antes de la demostración; delimitar claramente el objetivo y la variable a predecir.
 - **Observaciones para el instructor:** tratar el caso como ejercicio didáctico histórico; no extrapolar sus relaciones a decisiones actuales.
 
-## 0600 - Regresión
+## 0600 - Regresión (50 minutos)
 
 - **Objetivo didáctico:** distinguir predicción numérica y explicar MAE y RMSE en unidades del problema.
 - **Mensaje conceptual del instructor:** el error tiene escala y consecuencias; una métrica agregada no describe todos los casos.
@@ -56,7 +68,7 @@ Plan de referencia para una capacitación en vivo de **8 horas**. Los bloques si
 - **Instrucciones operativas:** no presentar un dataset ni resultados inexistentes; al desarrollar el material, definir variable, unidades, población y uso previsto.
 - **Observaciones para el instructor:** enfatizar que una predicción estimada no es certeza ni relación causal.
 
-## 0700 - Detección de Anomalías
+## 0700 - Detección de Anomalías (45 minutos)
 
 - **Objetivo didáctico:** introducir reglas estadísticas y límites de las alertas de comportamientos inusuales.
 - **Mensaje conceptual del instructor:** una anomalía es una señal contextual para revisar; no significa necesariamente fraude.
@@ -65,7 +77,7 @@ Plan de referencia para una capacitación en vivo de **8 horas**. Los bloques si
 - **Instrucciones operativas:** usar únicamente datos autorizados; no clasificar transacciones reales ni atribuir fraude a observaciones marcadas por una regla.
 - **Observaciones para el instructor:** explicar cómo cambia la referencia por segmento y período, y quién debe revisar una alerta.
 
-## 0800 - Limpieza y Calidad de Datos
+## 0800 - Limpieza y Calidad de Datos (55 minutos)
 
 - **Objetivo didáctico:** diagnosticar problemas de calidad y entender cómo validar transformaciones.
 - **Mensaje conceptual del instructor:** limpiar no es borrar todo lo irregular; cada cambio debe tener justificación y comprobarse.
@@ -74,7 +86,7 @@ Plan de referencia para una capacitación en vivo de **8 horas**. Los bloques si
 - **Instrucciones operativas:** documentar reglas antes de aplicar cambios; comparar conteos y distribuciones antes y después.
 - **Observaciones para el instructor:** conectar preparación con riesgo de fuga en ML; separar anomalías legítimas de errores confirmados.
 
-## 0900 - Toma de Decisiones
+## 0900 - Toma de Decisiones (60 minutos)
 
 - **Objetivo didáctico:** integrar formulación del problema, evaluación de datos, selección técnica e interpretación en una recomendación.
 - **Mensaje conceptual del instructor:** la recomendación debe ser proporcional a la evidencia y validada por quienes conocen el contexto y asumen la decisión.

@@ -15,7 +15,7 @@ Las aplicaciones pueden incluir comprender tendencias, estimar resultados futuro
 
 ## Desarrollo de contenidos
 
-- **Proceso de ciencia de datos:** formular el problema, adquirir y comprender los datos, prepararlos, analizarlos o modelarlos, evaluar resultados y comunicarlos. En la práctica, estas etapas son iterativas.
+- **Proceso de ciencia de datos:** formular el problema, adquirir y comprender los datos, prepararlos, analizarlos o modelarlos, evaluar resultados y comunicarlos. Estas etapas son iterativas.
 - **Análisis exploratorio de datos (EDA):** resume y visualiza los datos observados para conocer su estructura, distribuciones, relaciones y posibles problemas. Su propósito inmediato es comprender, no producir necesariamente un predictor.
 - **Machine Learning:** aprende patrones a partir de datos para estimar resultados en casos no observados. Su evaluación requiere definir una tarea y comprobar el comportamiento del modelo con datos adecuados.
 - **Tipos de problemas:** descripción y diagnóstico, clasificación de categorías, predicción de valores numéricos y detección de casos inusuales, entre otros.
@@ -24,10 +24,6 @@ Las aplicaciones pueden incluir comprender tendencias, estimar resultados futuro
 ## Aplicación de IA
 
 La IA puede ayudar a reformular una necesidad de negocio como preguntas exploratorias, sugerir variables que conviene inspeccionar y resumir hallazgos para su revisión. Las sugerencias deben contrastarse con el significado de los datos, las definiciones institucionales y el objetivo real; una pregunta ambigua o datos inadecuados no se corrigen por delegarlos a un asistente.
-
-## Laboratorios
-
-Las prácticas se incorporarán posteriormente. Esta sección no describe ejercicios ni resultados de ejecución.
 
 ## Conceptos clave
 

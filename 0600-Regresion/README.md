@@ -18,15 +18,11 @@ La regresión estima un valor numérico, por ejemplo un importe o una duración.
 - **Entrenamiento:** el modelo se ajusta usando ejemplos con valores objetivo conocidos y se evalúa con datos separados que simulan casos no vistos.
 - **MAE:** error absoluto medio; resume el tamaño medio de los errores absolutos en la misma unidad de la variable objetivo.
 - **RMSE:** raíz del error cuadrático medio; también se expresa en la unidad objetivo, pero penaliza más los errores grandes por el efecto de elevarlos al cuadrado.
-- **Caso propuesto:** estimar una variable numérica con datos bancarios sintéticos que se crearán más adelante. No se incluye aún dataset ni se define una variable concreta; deberá seleccionarse y documentarse al preparar el material práctico.
+- **Caso propuesto:** estimar una variable numérica con datos bancarios sintéticos que se crearán más adelante. No se incluye aún dataset ni se define una variable concreta; deberá seleccionarse y documentarse.
 
 ## Aplicación de IA
 
 La IA puede ayudar a delimitar la variable objetivo, proponer variables candidatas y explicar MAE y RMSE en términos del negocio. Se deben revisar las unidades, la distribución de errores, los casos extremos y la adecuación de los datos. Una métrica promedio no describe por sí sola el riesgo de cada predicción.
-
-## Laboratorios
-
-Las prácticas se incorporarán posteriormente. El caso bancario con datos sintéticos es una propuesta para desarrollar, no un dataset ni un laboratorio disponible.
 
 ## Conceptos clave
 

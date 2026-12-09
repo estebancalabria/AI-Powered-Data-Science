@@ -25,10 +25,6 @@ La calidad de datos es su aptitud para un uso concreto, no una propiedad abstrac
 
 La IA puede señalar anomalías estructurales y sugerir transformaciones, pero no conoce necesariamente las reglas institucionales ni el significado de cada campo. Revisar cada recomendación, medir qué registros afecta y validar que las transformaciones conservan la semántica. En Machine Learning, una preparación deficiente puede producir métricas engañosas o predicciones menos fiables.
 
-## Laboratorios
-
-Las prácticas se incorporarán posteriormente. Esta sección no describe ejercicios ni resultados de ejecución.
-
 ## Conceptos clave
 
 **Calidad de datos**, **faltantes**, **duplicados**, **dominio válido**, **transformación**, **feature**, **fuga de información** y **validación**.

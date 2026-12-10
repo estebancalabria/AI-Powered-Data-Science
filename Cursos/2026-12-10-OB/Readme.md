@@ -535,15 +535,37 @@ Generar con Matplotlib un grafico de barras horizontales con la suma de monto po
 
 <img width="1417" height="736" alt="image" src="https://github.com/user-attachments/assets/880db586-a072-4121-aac0-50a17346a3c2" />
 
-# Grafico de BoxPlot
+## Grafico de BoxPlot
 
 * Prompt
 
 ```
 Gener un boxplot en MatPlotLiv que muestre la distribucion del monton entre sucursales. Identidicar medianas y valores atipicos. Lo queiro vertical, solo con las 5 sucursales que muevan mas dinero
 ```
+
 * Grafico
 
+<img width="1417" height="736" alt="image" src="https://github.com/user-attachments/assets/9e6bc87b-3fde-449d-b595-ccf947559ee6" />
+
+* Conclusiones
+
+```
+* Medianas similares: Las cinco sucursales presentan medianas relativamente cercanas, entre $3.289 y $3.778.
+* Manatí tiene la mediana más alta: Sus operaciones tienen una mediana de $3.778,33, seguida por Guaynabo ($3.675,41).
+* Ponce tiene la mediana más baja: Su valor de $3.289,43 indica que el 50 % de sus operaciones registra montos inferiores a esa cifra.
+* Distribuciones asimétricas: Se observan operaciones de importes considerablemente superiores a los valores centrales.
+* Presencia de valores atípicos: Todas las sucursales presentan operaciones con montos excepcionalmente altos respecto de su * distribución habitual.
+* Los valores atípicos pueden influir en los totales: Un número relativamente pequeño de operaciones de gran importe puede elevar significativamente el monto acumulado.
+* Mayor monto total no significa mayor operación típica: Manatí lidera por monto acumulado, pero las diferencias entre medianas son mucho menores que las diferencias entre los importes individuales.
+* Posible influencia del tipo de producto: Las operaciones de préstamos hipotecarios podrían explicar parte de los valores extremos. Esta hipótesis requiere analizar los montos por producto.
+```
   
  
-## Grafico de Pie
+## Grafico de Dispersion / Scatter
+
+* Prompt
+```
+Generar un scatter plot con MatPlotLib donde cada unto represente una sucursal. En el X ponemos la cantidad de operaciones. En el Eje Y ponemos el monto promedio. El size del punto es el total registrado. Utilizar solo las 5 sucursales que mueven mas dinero 
+```
+
+* Grafico

@@ -334,3 +334,67 @@ Agregá una sección de **Hallazgos principales** que incluya:
 
 **Resultado esperado:** Un dashboard ejecutivo dentro del archivo Excel, con indicadores calculados, visualizaciones claras y filtros cuando estén disponibles, que permita comprender rápidamente el desempeño del negocio e identificar oportunidades de mejora.
 ```
+
+## Agente Investigador
+
+* Vamos a dejar trabando una investigacion con el agente invesigador antes de un break
+* El agente investigador consulta en muchos sitios web, lo hace en un segundo plano y tarda
+* Copilot comun tambien busca en internet, pero el agente Investigador (Researcher) busca dependiendo el tema 100+
+
+```
+Investigá los principales indicadores económicos de **[PAÍS]** correspondientes al período **enero a diciembre de 2025**, con un desglose mensual.
+
+Necesito recopilar los siguientes indicadores:
+
+1. PIB per cápita en dólares estadounidenses.
+2. Crecimiento del PIB (%).
+3. Inflación (%).
+4. Tasa de desempleo (%).
+5. Población total.
+
+### Instrucciones de investigación
+
+- Investigá los indicadores para cada uno de los 12 meses de 2025.
+- Priorizá fuentes oficiales y organismos internacionales, especialmente el Banco Mundial, el Fondo Monetario Internacional, el banco central y las instituciones estadísticas nacionales.
+- Utilizá múltiples fuentes para contrastar los valores cuando existan diferencias.
+- Identificá si los datos son definitivos, provisionales o estimaciones.
+- No conviertas automáticamente indicadores anuales en mensuales.
+- Cuando un indicador solamente esté disponible con frecuencia trimestral o anual, indicá expresamente esa limitación.
+- No inventes valores ni completes datos faltantes mediante suposiciones.
+
+### Formato de presentación
+
+Presentá los resultados en una tabla estructurada con:
+
+- Una fila por mes, desde enero hasta diciembre de 2025.
+- Una columna por indicador económico.
+- Unidades de medida claramente identificadas.
+
+### Fuentes y metodología
+
+Incluí también:
+
+- Fuente de cada indicador.
+- Enlace a la fuente original.
+- Período de referencia.
+- Fecha de publicación o actualización, cuando esté disponible.
+- Definición utilizada cuando existan distintas metodologías.
+- Explicación de las diferencias encontradas entre fuentes.
+
+### Consideraciones importantes
+
+- Para el PIB per cápita, identificá si existen datos mensuales oficiales. Si solamente hay datos anuales, no los distribuyas artificialmente entre los meses.
+- Para el crecimiento del PIB, especificá si se trata de una variación interanual, intertrimestral o anual.
+- Para la inflación, diferenciá la variación mensual de la interanual.
+- Para el desempleo, identificá si corresponde a datos mensuales, trimestrales o promedios anuales.
+- Para la población, aclar á si se utilizan estimaciones demográficas o mediciones oficiales.
+
+### Resultado esperado
+
+1. Tabla comparativa mensual de los indicadores económicos.
+2. Referencias y enlaces a las fuentes utilizadas.
+3. Notas metodológicas sobre disponibilidad y comparabilidad.
+4. Breve análisis de la evolución económica del país durante 2025, destacando tendencias, variaciones relevantes y posibles relaciones entre los indicadores.
+
+**Importante:** Si un indicador no está disponible para determinado mes o no puede verificarse con fuentes confiables, indicá "No disponible" en lugar de inventar valores.
+```

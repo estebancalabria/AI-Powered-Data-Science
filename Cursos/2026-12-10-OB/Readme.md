@@ -197,3 +197,47 @@ Organizá tu respuesta en las siguientes secciones:
 
 **Objetivo final:** Obtener una comprensión clara del dataset, evaluar su calidad e identificar qué preguntas de negocio podemos responder antes de comenzar el análisis.
 ```
+
+* Ahora si ya con el contexto donde entendemos el archivo puedo empezar a hacer preguntas
+
+```
+Quiero saber el monto total de todas las operaciones. Y tambien el monto total de todas las operaciones por sucursal.
+```
+
+* Trazabilidad y reproducibilidad
+
+```
+Mostrae el codigo en python que puedo usar para hacer ese calculo
+```
+
+* Me genera este codigo
+
+```python
+import pandas as pd
+
+# 1. Cargar el archivo Excel
+df = pd.read_excel("OB-OperacionesBancarias.xlsx")
+
+# 2. Calcular el monto total de todas las operaciones
+monto_total = df["Monto"].sum()
+
+print(f"Monto total de operaciones: ${monto_total:,.2f}")
+
+# 3. Calcular el monto total por sucursal
+montos_por_sucursal = (
+    df.groupby("Sucursal")["Monto"]
+    .sum()
+    .sort_values(ascending=False)
+)
+
+# 4. Mostrar los resultados
+print("\nMonto total por sucursal:")
+print(montos_por_sucursal)
+
+```
+
+* POdemos hacer preguntas
+
+```
+Cual es el producto mas rentable para el banco? Quiero saberlo analizando los montos por producto y ordenandolos de mayor a menor.  Usa solo los datos diponilbes en la planilla
+```

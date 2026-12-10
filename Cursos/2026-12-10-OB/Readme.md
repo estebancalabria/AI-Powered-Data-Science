@@ -1,4 +1,4 @@
-# Ciencia de Datos Potenciada con IA
+<img width="1417" height="736" alt="image" src="https://github.com/user-attachments/assets/1211d232-2ded-4ca0-8d83-b5105805ba8a" /># Ciencia de Datos Potenciada con IA
 
 # Programa
 
@@ -427,6 +427,9 @@ Haceme en matplotlib un diagrama de Pie donde se vea el monto por sucursal y otr
 ```
 
 * Grafico
+
+<img width="1417" height="736" alt="image" src="https://github.com/user-attachments/assets/05b66a64-b522-4615-95af-eb482b17fad4" />
+ 
 
 * Codigo python
 

@@ -272,4 +272,9 @@ Para cada propuesta, indicá:
 - Utilizá bullets cortos y concretos.
 - Evitá explicaciones extensas.
 - Ordená las propuestas de mayor a menor relevancia estratégica.
+- NO LOS CALCULES. SOLO MOSTRALOS
 ```
+
+> [NOTE]
+> TIP: No pedirle el resultado de una la IA salvo que sea algo directo. Para cosas complejas conviene primero pedirle una planificacion, validarla y luego ahi decirle que lo haga
+> Por eso aca le aclare que no lo calcule

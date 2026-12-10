@@ -46,7 +46,28 @@ Creame para presentar un  dashboard con strelamlit que pueda presetnar online (d
   * No es necesario usar las dos, a veces con una alcanza para un modelo de ML
  
 
-# Matriz de Correlacion
+## Matriz de Correlacion
 
 * Muestra la correlacion entre distitnos pares de variables
 * Se puede visualizar como una matriz numerica o como un heatmap
+* Sirve como herramienta de decision
+
+### Laboratorio
+
+* Descargo el archivo de este repo Cliente_Bancario_EDa_Correlacion.xls desde el repo
+
+* Lo adjunto en una nueva conversacion del agente analista
+
+* Primero SIEMPRE le pido la explicacion para contextualizar el documento
+
+```
+Analiza el archivo, mira que columnas tiene, que significa cada una...
+```
+
+> Si esta indicacion la uso seguido la puedo guardar en la galeria de prompts para reutilizarla
+
+* Elegimos columnas para hacer la matriz de correlacion
+
+```
+Elegime las columnas que seleccionarias del documento para generar una matriz de correlacion
+```

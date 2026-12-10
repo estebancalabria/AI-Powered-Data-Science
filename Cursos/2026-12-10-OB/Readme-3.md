@@ -23,3 +23,26 @@ Graficame el boxplot que vimos pero con seaborn
 ```
 Creame para presentar un  dashboard con strelamlit que pueda presetnar online (dame la url) que muestre el histograma, el heatmap, las barras horizontales y uno de los de pie
 ```
+
+## Correlaciones y Matriz de Correlacion
+
+* Series Correlacionados -> Correlacion 1 (Fuertemente correlacionadas)
+  * Serie 1 : 1, 2, 3, 4 ,5
+  * Serie 2 : 2, 4, 6, 8, 10
+* Series Algo correlacionadas
+  * Serie 1 : 1, 2, 3, 4 ,5
+  * Serie 2 : 2.5, 3.5, 6, 7.5, 9
+  * Ejemplo : Peso y Altura
+* Sere no correlacionadas
+  * Serie 1 : 1, 2, 3, 4 ,5
+  * Serie 2 : 1, -1, 1. -1. 1 
+
+> [!NOTE]
+> La correlacion se mide con valores entre -1 y 1
+
+
+* Cuando dos variables estan fuerte correpacionadas
+  * Podes predecir una en funcion de la otra
+  * No es necesario usar las dos, a veces con una alcanza para un modelo de ML
+ 
+

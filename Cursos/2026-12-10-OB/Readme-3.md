@@ -24,7 +24,7 @@ Graficame el boxplot que vimos pero con seaborn
 Creame para presentar un  dashboard con strelamlit que pueda presetnar online (dame la url) que muestre el histograma, el heatmap, las barras horizontales y uno de los de pie
 ```
 
-## Correlaciones y Matriz de Correlacion
+## Correlaciones 
 
 * Series Correlacionados -> Correlacion 1 (Fuertemente correlacionadas)
   * Serie 1 : 1, 2, 3, 4 ,5
@@ -46,3 +46,7 @@ Creame para presentar un  dashboard con strelamlit que pueda presetnar online (d
   * No es necesario usar las dos, a veces con una alcanza para un modelo de ML
  
 
+# Matriz de Correlacion
+
+* Muestra la correlacion entre distitnos pares de variables
+* Se puede visualizar como una matriz numerica o como un heatmap

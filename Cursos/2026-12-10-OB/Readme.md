@@ -278,3 +278,59 @@ Para cada propuesta, indicá:
 > [NOTE]
 > TIP: No pedirle el resultado de una la IA salvo que sea algo directo. Para cosas complejas conviene primero pedirle una planificacion, validarla y luego ahi decirle que lo haga
 > Por eso aca le aclare que no lo calcule
+
+* Ahora con esos KPI quiero que me arme un Dashboard
+
+```
+Actuá como un especialista en Business Intelligence (BI), análisis de datos y visualización de información ejecutiva.
+
+Utilizando el archivo Excel adjunto y los 10 KPI identificados anteriormente, **creá un dashboard ejecutivo, visual e interactivo**, orientado a facilitar la toma de decisiones estratégicas del negocio.
+
+### 1. Selección de indicadores
+- Utilizá los KPI que identificamos previamente.
+- Priorizá los indicadores de mayor relevancia estratégica.
+- Calculá cada KPI utilizando exclusivamente los datos disponibles.
+- No inventes valores ni utilices información externa.
+- Si algún indicador no puede calcularse, explicá brevemente el motivo.
+
+### 2. Diseño del dashboard
+- Creá una nueva hoja llamada **Dashboard**.
+- Organizá los KPI en tarjetas de indicadores principales.
+- Incorporá gráficos adecuados para representar tendencias, comparaciones y distribuciones.
+- Utilizá títulos claros y descriptivos.
+- Aplicá un diseño profesional, moderno y fácil de interpretar.
+- Utilizá una paleta de colores consistente.
+
+### 3. Interactividad
+Cuando sea posible, incorporá filtros para explorar los datos por:
+- Período.
+- Producto.
+- Sucursal.
+- Estado de la transacción.
+
+Incluí únicamente filtros correspondientes a columnas existentes.
+
+### 4. Visualizaciones
+Seleccioná el tipo de gráfico más apropiado para cada indicador:
+- Barras para comparaciones.
+- Líneas para tendencias temporales.
+- Tarjetas para indicadores principales.
+- Otros gráficos cuando aporten valor al análisis.
+
+Evitá gráficos innecesarios o visualizaciones que dificulten la interpretación.
+
+### 5. Interpretación de resultados
+Agregá una sección de **Hallazgos principales** que incluya:
+- Tres conclusiones relevantes basadas en los datos.
+- Posibles oportunidades de mejora.
+- Aspectos que merezcan una investigación adicional.
+
+### Restricciones
+- No modifiques los datos originales.
+- No elimines hojas ni tablas existentes.
+- No inventes información.
+- No utilices indicadores que no puedan calcularse con los datos disponibles.
+- Si alguna funcionalidad no está disponible, indicá la limitación en lugar de simular su implementación.
+
+**Resultado esperado:** Un dashboard ejecutivo dentro del archivo Excel, con indicadores calculados, visualizaciones claras y filtros cuando estén disponibles, que permita comprender rápidamente el desempeño del negocio e identificar oportunidades de mejora.
+```

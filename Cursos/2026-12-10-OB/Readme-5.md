@@ -161,3 +161,9 @@ A partir de los datos quiero que me sugieras un modelo para entrenar. Todos los 
 ```
 Si quisiera que el modelo me pueda explicar la decision que voy a tomar tambien usarias ese modelo?
 ```
+
+* Entrenar un Radom Forrest.
+
+```
+Quiero que entrenes un modelo de perdiccion random forrest para predecil el incumplimiento. Quiero que me guardes el modelo para que yo lo pueda descargar y utilizar para hacer predicciones
+```

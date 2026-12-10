@@ -157,3 +157,7 @@ Separame las columnas objetivo, labes, los que voy a usar para predecir (feature
 ```
 A partir de los datos quiero que me sugieras un modelo para entrenar. Todos los datos provistos cooresponden a datos de entrenamiento que ya han pasado por un proceso de limpieza de datos
 ```
+
+```
+Si quisiera que el modelo me pueda explicar la decision que voy a tomar tambien usarias ese modelo?
+```

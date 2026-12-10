@@ -1,4 +1,4 @@
-<img width="1417" height="736" alt="image" src="https://github.com/user-attachments/assets/1211d232-2ded-4ca0-8d83-b5105805ba8a" /># Ciencia de Datos Potenciada con IA
+Ciencia de Datos Potenciada con IA
 
 # Programa
 
@@ -428,9 +428,100 @@ Haceme en matplotlib un diagrama de Pie donde se vea el monto por sucursal y otr
 
 * Grafico
 
-<img width="1417" height="736" alt="image" src="https://github.com/user-attachments/assets/05b66a64-b522-4615-95af-eb482b17fad4" />
- 
+<img width="1586" height="1019" alt="image" src="https://github.com/user-attachments/assets/2f14f211-6a87-4153-b480-a2b47237cf33" />
 
 * Codigo python
 
-* 
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# 1. Cargar el archivo Excel
+df = pd.read_excel("OB-OperacionesBancarias.xlsx")
+
+# 2. Calcular el monto total por producto
+montos = (
+    df.groupby("Producto")["Monto"]
+    .sum()
+    .sort_values(ascending=False)
+)
+
+# 3. Seleccionar los 5 productos con mayores montos
+top_5 = montos.head(5)
+
+# 4. Agrupar los productos restantes en "Otros"
+otros = montos.iloc[5:].sum()
+
+datos = pd.concat([
+    top_5,
+    pd.Series({"Otros": otros})
+])
+
+# 5. Definir los colores
+colores = [
+    "#126782",
+    "#27A3A1",
+    "#76B5C5",
+    "#E4A347",
+    "#6A81B5",
+    "#B5BEC9"
+]
+
+# 6. Crear el gráfico
+fig, ax = plt.subplots(figsize=(12, 6.5))
+
+fig.subplots_adjust(
+    left=0.04,
+    right=0.66,
+    top=0.88,
+    bottom=0.08
+)
+
+wedges, texts, autotexts = ax.pie(
+    datos.values,
+    colors=colores,
+    startangle=90,
+    counterclock=False,
+    autopct=lambda p: f"{p:.1f}%" if p >= 3 else "",
+    pctdistance=0.75,
+    wedgeprops={
+        "edgecolor": "white",
+        "linewidth": 1.5
+    }
+)
+
+# 7. Agregar título
+ax.set_title(
+    "Monto por producto | Top 5 + Otros",
+    fontsize=17,
+    fontweight="bold",
+    pad=20
+)
+
+# 8. Agregar leyenda
+ax.legend(
+    wedges,
+    [
+        f"{producto} | ${monto:,.2f}"
+        for producto, monto in datos.items()
+    ],
+    title="Producto y monto acumulado",
+    loc="center left",
+    bbox_to_anchor=(1.01, 0.5),
+    fontsize=10,
+    frameon=False
+)
+
+# 9. Mantener la forma circular
+ax.axis("equal")
+
+# 10. Mostrar el gráfico
+plt.show()
+
+```
+
+> [!NOTE]
+> TIP: Super importante ir guardandonos los codigos para poder probarlos con otros excel con las mismas columnas o con mas datos
+
+ 
+## Grafico de Pie

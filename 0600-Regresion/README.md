@@ -1,454 +1,572 @@
-# Clasificación en Machine Learning
+# Regresión en Machine Learning
 
 ## Objetivos de aprendizaje
 
 Al finalizar este módulo, los participantes podrán:
 
-- Comprender qué es la clasificación en Machine Learning.
-- Diferenciar clasificación binaria, multiclase y multietiqueta.
-- Identificar las variables de entrada (*features*) y la variable objetivo (*label*).
-- Conocer los principales algoritmos de clasificación y sus características.
-- Comprender el proceso de preparación, entrenamiento y evaluación.
-- Interpretar probabilidades y umbrales de clasificación.
-- Construir e interpretar una matriz de confusión.
-- Comprender las métricas Accuracy, Precision, Recall y F1-score.
-- Reconocer problemas de sobreajuste, desbalance de clases y fuga de información.
-- Comparar modelos considerando sus resultados técnicos y su utilidad para el negocio.
-- Comprender cómo los agentes de IA pueden asistir en el desarrollo de modelos de clasificación.
+- Comprender qué es la regresión en Machine Learning.
+- Diferenciar regresión y clasificación.
+- Identificar variables independientes (*features*) y variables objetivo numéricas (*target*).
+- Conocer los principales algoritmos de regresión y sus características.
+- Comprender las diferencias entre regresión lineal simple, múltiple y polinómica.
+- Reconocer el papel de la regularización en Ridge, Lasso y Elastic Net.
+- Comprender cómo funcionan los modelos de regresión basados en árboles.
+- Describir el proceso de preparación, entrenamiento y evaluación.
+- Interpretar las métricas MAE, MSE, RMSE y R².
+- Analizar errores y residuos de predicción.
+- Reconocer problemas de sobreajuste, subajuste y fuga de información.
+- Comparar modelos según sus resultados y su utilidad para el negocio.
+- Comprender cómo los agentes de IA pueden asistir en el desarrollo de modelos de regresión.
 
 ---
 
-# 1. ¿Qué es la clasificación?
+# 1. ¿Qué es la regresión?
 
-La **clasificación** es una técnica de aprendizaje supervisado cuyo objetivo es predecir la categoría a la que pertenece una observación.
+La **regresión** es una técnica de aprendizaje supervisado utilizada para estimar valores numéricos a partir de un conjunto de características.
 
-El modelo aprende patrones a partir de ejemplos históricos que incluyen características de entrada y una categoría conocida.
+Durante el entrenamiento, el algoritmo aprende relaciones entre las variables de entrada y los valores que queremos estimar.
 
-Posteriormente, utiliza esos patrones para clasificar nuevas observaciones.
+Posteriormente, utiliza esas relaciones para generar predicciones sobre nuevas observaciones.
 
-### Ejemplos de clasificación en instituciones financieras
+### Ejemplos de regresión en instituciones financieras
 
-- Predecir si un préstamo presentará incumplimiento.
-- Identificar clientes con probabilidad de abandonar un servicio.
-- Clasificar solicitudes según categorías de riesgo.
-- Determinar si una operación requiere revisión.
-- Clasificar reclamos según su categoría.
-- Identificar documentos según su tipo.
+- Estimar el volumen mensual de transacciones.
+- Predecir ingresos por comisiones.
+- Pronosticar costos operativos.
+- Estimar la demanda de productos financieros.
+- Predecir el saldo promedio de una cartera.
+- Estimar la duración de determinados procesos.
+- Pronosticar el volumen de operaciones de una sucursal.
 
-En todos estos casos, el resultado es una categoría.
+En todos estos casos, el resultado esperado es un valor numérico.
 
-## 1.1. Clasificación versus regresión
+**El objetivo de la regresión no es identificar una categoría, sino estimar una cantidad.**
+
+## 1.1. Regresión versus clasificación
 
 | Característica | Clasificación | Regresión |
 |---|---|---|
 | Objetivo | Predecir categorías. | Estimar valores numéricos. |
 | Variable objetivo | Categórica. | Numérica. |
-| Ejemplo | ¿Incumplirá un préstamo? | ¿Cuál será el importe de operaciones? |
-| Resultado | 0 o 1, o varias categorías. | Valor numérico. |
-| Métricas habituales | Accuracy, Precision, Recall, F1-score. | MAE, RMSE, R². |
+| Ejemplo | ¿Incumplirá un préstamo? | ¿Cuántas operaciones se realizarán? |
+| Resultado | Clase o categoría. | Cantidad numérica. |
+| Algoritmos | Logistic Regression, Decision Tree Classifier, Random Forest Classifier. | Linear Regression, Decision Tree Regressor, Random Forest Regressor. |
+| Métricas | Accuracy, Precision, Recall, F1-score. | MAE, MSE, RMSE, R². |
 
-La clasificación puede producir probabilidades asociadas con las categorías, pero su tarea principal es identificar clases.
-
----
-
-# 2. Tipos de clasificación
-
-## 2.1. Clasificación binaria
-
-La clasificación binaria utiliza dos categorías posibles.
-
-Por ejemplo:
-
-**Incumplimiento = 0 o 1**
-
-Donde:
-
-- `0`: no se produjo incumplimiento.
-- `1`: se produjo incumplimiento.
-
-Otros ejemplos:
-
-- Abandono: Sí / No.
-- Requiere revisión: Sí / No.
-- Documento válido: Sí / No.
-
-La clasificación binaria es uno de los problemas más habituales de Machine Learning.
-
-## 2.2. Clasificación multiclase
-
-En clasificación multiclase existen más de dos categorías posibles, pero cada observación pertenece a una única categoría.
-
-Por ejemplo, podríamos clasificar solicitudes en:
-
-- Riesgo bajo.
-- Riesgo medio.
-- Riesgo alto.
-
-El modelo intenta seleccionar una de las categorías disponibles.
-
-## 2.3. Clasificación multietiqueta
-
-En clasificación multietiqueta, una observación puede pertenecer simultáneamente a varias categorías.
-
-Por ejemplo, un reclamo podría estar relacionado con:
-
-- Tarjetas.
-- Facturación.
-- Atención al cliente.
-
-Las categorías no son necesariamente excluyentes.
+Es importante recordar que **Logistic Regression**, a pesar de su nombre, es un algoritmo utilizado habitualmente para clasificación.
 
 ---
 
-# 3. Features y variable objetivo
+# 2. Features y variable objetivo
 
-En aprendizaje supervisado necesitamos identificar qué información utilizará el modelo y qué resultado queremos predecir.
+En un problema de regresión necesitamos identificar las características utilizadas como entradas y el valor que queremos estimar.
 
-## 3.1. Features
+## 2.1. Features
 
-Las **features** son las características utilizadas como entradas.
+Las **features** son las variables independientes utilizadas por el modelo.
 
 Generalmente se representan mediante `X`.
 
-En un problema de riesgo crediticio podrían incluir:
+Supongamos que queremos estimar el volumen mensual de operaciones de una sucursal bancaria.
 
-- Edad.
-- Ingreso mensual.
-- Monto del préstamo.
-- Cuota mensual.
-- Antigüedad laboral.
-- Historial de atrasos.
-- Porcentaje de endeudamiento.
+Podríamos utilizar:
 
-## 3.2. Label o Target
+- Cantidad de clientes activos.
+- Cantidad de días hábiles.
+- Volumen de operaciones del mes anterior.
+- Cantidad de productos activos.
+- Antigüedad de la sucursal.
+- Actividad comercial histórica.
 
-La **variable objetivo** representa la categoría que queremos predecir.
+Estas variables contienen información que podría ayudar a estimar el resultado.
+
+## 2.2. Target
+
+La **variable objetivo** representa el valor numérico que queremos predecir.
 
 Generalmente se representa mediante `y`.
 
-Por ejemplo:
+En nuestro ejemplo:
 
-`y = Incumplimiento`
+`y = VolumenMensualOperaciones`
+
+El modelo intenta aprender una función que relacione las características de entrada con el resultado.
+
+De manera conceptual:
+
+**y = f(X)**
 
 Donde:
 
-- `0`: no hubo incumplimiento.
-- `1`: hubo incumplimiento.
+- `X` representa las features.
+- `f` representa la relación aprendida.
+- `y` representa el valor que queremos estimar.
 
-## 3.3. Definición del objetivo
+## 2.3. Definición del objetivo
 
-Antes de entrenar, debemos definir exactamente qué significa la categoría.
+Antes de entrenar debemos definir:
 
-Por ejemplo:
+- Qué valor queremos estimar.
+- En qué unidad se expresa.
+- Para qué período realizaremos la predicción.
+- En qué momento estarán disponibles las features.
+- Qué decisiones utilizarán el resultado.
 
-¿Qué consideramos incumplimiento?
+Por ejemplo, no es lo mismo estimar el volumen de operaciones del mes actual que pronosticar el volumen del próximo trimestre.
 
-- ¿Un atraso de un día?
-- ¿Un atraso superior a treinta días?
-- ¿Un atraso superior a noventa días?
-- ¿Durante qué período?
-
-La definición debe responder a una necesidad concreta del negocio.
-
-**Un modelo puede aprender correctamente una etiqueta mal definida y producir resultados que no sean útiles.**
+**Una variable objetivo mal definida puede producir modelos técnicamente correctos que no responden al problema real.**
 
 ---
 
-# 4. Principales algoritmos de clasificación
+# 3. ¿Cómo funciona un modelo de regresión?
 
-Existen numerosos algoritmos de clasificación.
+El proceso general consiste en utilizar ejemplos históricos para aprender relaciones entre variables.
 
-Cada uno utiliza un enfoque diferente para aprender patrones.
+Supongamos que disponemos de información sobre diferentes sucursales bancarias.
+
+Para cada sucursal y período conocemos:
+
+- Cantidad de clientes activos.
+- Días hábiles.
+- Volumen histórico.
+- Volumen real de operaciones.
+
+Durante el entrenamiento, el algoritmo utiliza estos ejemplos para ajustar un modelo.
+
+Posteriormente, recibe nuevas características y produce una estimación.
+
+## 3.1. Entrenamiento
+
+El algoritmo ajusta sus parámetros utilizando ejemplos con valores objetivo conocidos.
+
+## 3.2. Predicción
+
+Una vez entrenado, el modelo recibe nuevas características y genera un valor estimado.
+
+## 3.3. Evaluación
+
+Comparamos las predicciones con los valores reales para medir los errores.
+
+**Una predicción es una estimación, no una certeza.**
+
+El objetivo de la evaluación es comprender qué tan confiables resultan esas estimaciones y cuáles son sus limitaciones.
+
+---
+
+# 4. Principales algoritmos de regresión
+
+Existen diferentes algoritmos para resolver problemas de regresión.
+
+Algunos representan relaciones lineales y otros permiten aprender patrones más complejos.
+
+Entre los más conocidos encontramos:
+
+- Linear Regression.
+- Polynomial Regression.
+- Ridge Regression.
+- Lasso Regression.
+- Elastic Net.
+- Decision Tree Regressor.
+- Random Forest Regressor.
+- Gradient Boosting Regressor.
+- Support Vector Regression.
+- K-Nearest Neighbors Regressor.
+- Redes neuronales.
 
 No existe un algoritmo universalmente superior.
 
-La selección depende de los datos, el problema, las restricciones y los requisitos de interpretación.
+La elección depende de los datos, la complejidad del problema, los recursos disponibles y los requisitos del negocio.
 
 ---
 
-# 5. Regresión logística (Logistic Regression)
+# 5. Regresión lineal simple
 
-La **regresión logística** es uno de los algoritmos más utilizados para clasificación binaria.
+La **regresión lineal simple** busca representar la relación entre una variable independiente y una variable objetivo mediante una línea recta.
 
-Aunque contiene la palabra regresión, se utiliza para estimar probabilidades asociadas con una categoría.
+Su ecuación es:
 
-## 5.1. ¿Cómo funciona?
+**y = β₀ + β₁x**
 
-El modelo combina las características mediante una función lineal y transforma el resultado utilizando una función logística o sigmoide.
+Donde:
 
-La función sigmoide transforma valores reales en números comprendidos entre 0 y 1.
+- `y`: valor estimado.
+- `x`: variable independiente.
+- `β₀`: intercepto.
+- `β₁`: coeficiente de la variable independiente.
 
-Esto permite interpretar el resultado como una probabilidad estimada bajo los supuestos del modelo.
+## 5.1. Funcionamiento conceptual
 
-Por ejemplo:
+El algoritmo ajusta una línea que intenta representar la relación observada entre las variables.
 
-**Probabilidad estimada de incumplimiento = 0,78**
+Habitualmente se utiliza el método de mínimos cuadrados, que busca minimizar la suma de los errores elevados al cuadrado.
 
-Podemos interpretar que el modelo asigna una probabilidad del 78 % a la categoría de incumplimiento.
+## 5.2. Ejemplo bancario
 
-Sin embargo, esa probabilidad debe evaluarse y calibrarse antes de considerarla confiable.
+Supongamos que queremos estimar el volumen mensual de operaciones a partir de la cantidad de clientes activos.
 
-## 5.2. Umbral de clasificación
+Un modelo hipotético podría producir:
 
-Para convertir una probabilidad en una categoría podemos utilizar un umbral.
+**VolumenEstimado = 500 + 12 × ClientesActivos**
 
-Por ejemplo:
+Para una sucursal con 1.000 clientes activos:
 
-- Probabilidad menor que 0,5 → Clase 0.
-- Probabilidad mayor o igual que 0,5 → Clase 1.
+**VolumenEstimado = 12.500 operaciones**
 
-El umbral de 0,5 es habitual, pero no necesariamente es el más apropiado.
+Los coeficientes son ilustrativos.
 
-Modificarlo puede cambiar la cantidad de falsos positivos y falsos negativos.
+En un proyecto real, se obtienen durante el entrenamiento.
 
 ## 5.3. Ventajas
 
-- Relativamente sencilla.
-- Eficiente computacionalmente.
+- Es sencilla de comprender.
 - Permite interpretar coeficientes.
-- Funciona como modelo de referencia.
-- Produce estimaciones de probabilidad.
+- Tiene bajo costo computacional.
+- Puede funcionar como modelo de referencia.
+- Facilita la explicación de relaciones lineales.
 
 ## 5.4. Limitaciones
 
-- Su frontera de decisión es lineal respecto de las características utilizadas.
-- Puede requerir transformaciones para representar relaciones complejas.
-- Puede verse afectada por variables muy correlacionadas.
-- Las probabilidades no necesariamente están bien calibradas.
+- No representa adecuadamente todas las relaciones no lineales.
+- Puede verse afectada por valores extremos.
+- Puede producir estimaciones poco razonables fuera del rango observado.
+- Depende de la calidad y pertinencia de las variables.
+
+Una relación estadística entre variables no demuestra causalidad.
 
 ---
 
-# 6. Árboles de decisión (Decision Trees)
+# 6. Regresión lineal múltiple
 
-Un **árbol de decisión** construye una estructura de reglas para clasificar observaciones.
+La **regresión lineal múltiple** utiliza dos o más variables independientes para estimar una variable objetivo.
 
-El algoritmo divide los datos según características que permiten separar las categorías.
+Su expresión general es:
 
-## 6.1. Funcionamiento conceptual
+**y = β₀ + β₁x₁ + β₂x₂ + ... + βₙxₙ**
 
-Supongamos que analizamos riesgo crediticio.
+Cada coeficiente representa una relación lineal asociada con una variable, manteniendo constantes las demás características del modelo.
 
-Un árbol podría aprender reglas relacionadas con:
+## 6.1. Ejemplo bancario
 
-- Porcentaje de endeudamiento.
-- Historial de atrasos.
-- Antigüedad laboral.
+Queremos estimar el volumen mensual de operaciones utilizando:
 
-Por ejemplo, podría identificar que determinados grupos de préstamos presentan mayor frecuencia histórica de incumplimiento.
+- Cantidad de clientes activos.
+- Días hábiles.
+- Volumen del mes anterior.
+- Cantidad de productos activos.
 
-Las reglas se aprenden a partir de los datos.
-
-No deben confundirse con reglas de negocio previamente aprobadas.
+El algoritmo aprende coeficientes para combinar estas características.
 
 ## 6.2. Ventajas
 
-- Relativamente fáciles de visualizar.
-- Permiten interpretar reglas.
-- Capturan relaciones no lineales.
-- Pueden identificar interacciones entre variables.
-- Generalmente no requieren escalado.
+- Permite utilizar múltiples variables.
+- Es relativamente interpretable.
+- Puede representar relaciones lineales entre varias características.
+- Constituye una referencia útil para comparar modelos más complejos.
 
-## 6.3. Limitaciones
+## 6.3. Multicolinealidad
 
-- Pueden presentar sobreajuste.
-- Son sensibles a cambios en los datos.
-- Los árboles muy profundos pueden resultar difíciles de interpretar.
-- Sus predicciones pueden variar considerablemente según la muestra.
+La **multicolinealidad** aparece cuando algunas variables independientes presentan relaciones lineales fuertes entre sí.
 
-### Hiperparámetros habituales
+Por ejemplo:
 
-- `max_depth`: profundidad máxima.
-- `min_samples_split`: mínimo de observaciones para dividir un nodo.
-- `min_samples_leaf`: mínimo de observaciones en una hoja.
+- Cantidad de clientes activos.
+- Cantidad de cuentas activas.
 
-Estos parámetros permiten controlar la complejidad.
+Estas variables podrían estar altamente correlacionadas.
+
+La multicolinealidad puede dificultar la interpretación y estabilidad de los coeficientes.
+
+No necesariamente impide realizar predicciones, pero debe considerarse durante el análisis.
 
 ---
 
-# 7. Random Forest
+# 7. Regresión polinómica
 
-**Random Forest** es un algoritmo de aprendizaje conjunto (*ensemble learning*) que combina múltiples árboles de decisión.
+La **regresión polinómica** permite representar determinadas relaciones no lineales mediante términos de mayor grado.
 
-En lugar de depender de un único árbol, utiliza numerosos árboles entrenados con variaciones de los datos y las características.
+Por ejemplo:
 
-Posteriormente, combina sus resultados.
+**y = β₀ + β₁x + β₂x²**
 
-## 7.1. Funcionamiento
+Aunque incorpora términos polinómicos, continúa siendo lineal respecto de sus coeficientes.
 
-Cada árbol produce una predicción.
+## 7.1. ¿Cuándo utilizarla?
 
-En clasificación, las predicciones se combinan para obtener una categoría final.
+Puede resultar útil cuando observamos una relación curva entre variables.
 
-También pueden estimarse probabilidades mediante la combinación de las estimaciones de los árboles.
+Por ejemplo, el volumen de operaciones podría crecer con la cantidad de clientes, pero no mantener una relación estrictamente lineal.
 
 ## 7.2. Ventajas
 
-- Puede capturar relaciones complejas.
-- Generalmente es más estable que un árbol individual.
-- Reduce determinadas formas de sobreajuste.
-- Funciona bien con numerosos problemas tabulares.
-- Permite estimar medidas de importancia de variables.
+- Permite representar determinadas relaciones no lineales.
+- Conserva una estructura matemática relativamente sencilla.
+- Puede mejorar el ajuste cuando una línea recta resulta insuficiente.
 
 ## 7.3. Limitaciones
 
-- Es menos interpretable que un árbol individual.
-- Puede requerir más recursos.
+- Los polinomios de grado elevado pueden producir sobreajuste.
+- La extrapolación puede generar resultados poco razonables.
+- La complejidad aumenta con el número de variables y términos.
+
+---
+
+# 8. Ridge Regression
+
+**Ridge Regression** es una variante de regresión lineal que incorpora regularización L2.
+
+La regularización agrega una penalización para controlar la magnitud de los coeficientes.
+
+## 8.1. ¿Para qué sirve?
+
+Puede ayudar a:
+
+- Reducir la complejidad efectiva del modelo.
+- Mejorar la estabilidad de los coeficientes.
+- Controlar determinadas formas de sobreajuste.
+- Trabajar con variables correlacionadas.
+
+## 8.2. Características
+
+- Reduce la magnitud de los coeficientes.
+- Generalmente no lleva coeficientes exactamente a cero.
+- Utiliza un parámetro de regularización, habitualmente denominado `alpha`.
+
+Un valor de regularización mayor produce una penalización más intensa.
+
+Sin embargo, una regularización excesiva puede generar subajuste.
+
+---
+
+# 9. Lasso Regression
+
+**Lasso Regression** utiliza regularización L1.
+
+A diferencia de Ridge, puede reducir determinados coeficientes exactamente a cero.
+
+Esto permite que el modelo descarte algunas características.
+
+## 9.1. Ventajas
+
+- Controla la complejidad.
+- Puede contribuir a seleccionar variables.
+- Puede producir modelos más sencillos.
+- Resulta útil cuando existen muchas características candidatas.
+
+## 9.2. Limitaciones
+
+- Puede seleccionar variables de manera inestable cuando existen características muy correlacionadas.
+- Requiere ajustar la intensidad de regularización.
+- Una penalización excesiva puede eliminar información útil.
+
+---
+
+# 10. Elastic Net
+
+**Elastic Net** combina regularización L1 y L2.
+
+Busca aprovechar características de Ridge y Lasso.
+
+Puede resultar útil cuando tenemos:
+
+- Muchas variables.
+- Características correlacionadas.
+- Necesidad de controlar complejidad.
+- Interés en reducir la cantidad de variables utilizadas.
+
+## 10.1. Comparación
+
+| Característica | Ridge | Lasso | Elastic Net |
+|---|---|---|---|
+| Regularización | L2 | L1 | L1 + L2 |
+| Reduce coeficientes | Sí | Sí | Sí |
+| Puede llevar coeficientes a cero | Generalmente no | Sí | Sí |
+| Selección de variables | No directamente | Sí | Sí |
+| Uso habitual | Estabilidad | Selección | Combinación de ambos enfoques |
+
+---
+
+# 11. Árboles de decisión para regresión
+
+Un **Decision Tree Regressor** utiliza una estructura de árbol para dividir los datos según sus características.
+
+A diferencia de un árbol de clasificación, produce valores numéricos.
+
+## 11.1. Funcionamiento conceptual
+
+El algoritmo divide los datos en grupos con valores objetivo relativamente similares.
+
+Por ejemplo, podría utilizar:
+
+- Cantidad de clientes activos.
+- Volumen histórico.
+- Días hábiles.
+
+Cada región final del árbol produce una estimación numérica.
+
+## 11.2. Ventajas
+
+- Puede representar relaciones no lineales.
+- No requiere escalado de variables.
+- Puede capturar interacciones.
+- Los árboles pequeños pueden interpretarse mediante reglas.
+
+## 11.3. Limitaciones
+
+- Puede presentar sobreajuste.
+- Es sensible a cambios en los datos.
+- Produce predicciones constantes dentro de sus regiones finales.
+- No extrapola naturalmente tendencias fuera de los valores observados.
+
+### Hiperparámetros habituales
+
+- `max_depth`.
+- `min_samples_split`.
+- `min_samples_leaf`.
+
+Estos parámetros permiten controlar la complejidad del árbol.
+
+---
+
+# 12. Random Forest Regressor
+
+**Random Forest** es un algoritmo de aprendizaje conjunto (*ensemble learning*) que combina múltiples árboles de decisión.
+
+Cada árbol se entrena utilizando variaciones de los datos y las características disponibles.
+
+En regresión, las predicciones suelen combinarse mediante un promedio.
+
+## 12.1. Ventajas
+
+- Puede capturar relaciones no lineales.
+- Generalmente es más estable que un árbol individual.
+- Puede representar interacciones complejas.
+- Suele funcionar bien con datos tabulares.
+
+## 12.2. Limitaciones
+
+- Es menos interpretable que una regresión lineal.
+- Puede requerir más recursos computacionales.
+- No extrapola naturalmente fuera de los patrones observados.
 - No garantiza superar a modelos más sencillos.
-- Las medidas de importancia requieren interpretación cuidadosa.
 
 ### Hiperparámetros habituales
 
 - `n_estimators`: cantidad de árboles.
 - `max_depth`: profundidad máxima.
-- `max_features`: cantidad de características consideradas en las divisiones.
+- `max_features`: cantidad de características consideradas.
 - `min_samples_leaf`: mínimo de observaciones por hoja.
 
 ---
 
-# 8. Support Vector Machine (SVM)
-
-**Support Vector Machine** es una familia de algoritmos utilizada para clasificación.
-
-Su objetivo consiste en encontrar una frontera de decisión que separe categorías.
-
-## 8.1. Funcionamiento conceptual
-
-En problemas linealmente separables, SVM busca una frontera que maximice el margen entre categorías.
-
-También puede utilizar funciones kernel para representar fronteras no lineales.
-
-## 8.2. Ventajas
-
-- Puede funcionar bien en espacios de muchas dimensiones.
-- Permite utilizar diferentes kernels.
-- Puede representar relaciones no lineales.
-
-## 8.3. Limitaciones
-
-- Puede requerir escalado.
-- La selección de hiperparámetros es importante.
-- Puede resultar costoso con datasets grandes.
-- Su interpretación puede ser compleja.
-
-### Hiperparámetros habituales
-
-- `C`: controla la regularización.
-- `kernel`: define el tipo de transformación utilizada.
-- `gamma`: influye en determinados kernels, como RBF.
-
----
-
-# 9. K-Nearest Neighbors (KNN)
-
-**K-Nearest Neighbors** clasifica observaciones utilizando la información de ejemplos cercanos.
-
-La idea principal es que observaciones similares pueden pertenecer a categorías similares.
-
-## 9.1. Funcionamiento
-
-Para clasificar una nueva observación:
-
-1. Calcula distancias respecto de ejemplos conocidos.
-2. Identifica los `k` vecinos más cercanos.
-3. Combina sus categorías para producir una clasificación.
-
-## 9.2. Ventajas
-
-- Conceptualmente sencillo.
-- No requiere construir un modelo paramétrico complejo.
-- Puede representar fronteras no lineales.
-
-## 9.3. Limitaciones
-
-- Es sensible a la escala de las variables.
-- Puede resultar costoso durante la predicción.
-- Su desempeño depende de la distancia utilizada.
-- Puede verse afectado por características irrelevantes.
-
----
-
-# 10. Naive Bayes
-
-**Naive Bayes** es una familia de clasificadores probabilísticos basados en el teorema de Bayes.
-
-Utiliza una suposición simplificadora de independencia condicional entre características.
-
-## 10.1. Aplicaciones
-
-Puede utilizarse para:
-
-- Clasificación de textos.
-- Clasificación de documentos.
-- Filtrado de mensajes.
-- Determinados problemas tabulares.
-
-## 10.2. Ventajas
-
-- Sencillo y eficiente.
-- Puede funcionar bien con muchas características.
-- Resulta útil como modelo de referencia.
-
-## 10.3. Limitaciones
-
-- La suposición de independencia puede no cumplirse.
-- Las probabilidades estimadas pueden requerir calibración.
-- Puede ser superado por otros modelos según el problema.
-
----
-
-# 11. Gradient Boosting
+# 13. Gradient Boosting Regressor
 
 **Gradient Boosting** es una técnica de aprendizaje conjunto que construye modelos de manera secuencial.
 
 Cada nuevo modelo intenta mejorar el resultado del conjunto anterior siguiendo una función de pérdida.
 
-## 11.1. Características
+## 13.1. Características
 
 - Puede representar relaciones complejas.
 - Suele obtener buenos resultados con datos tabulares.
-- Permite controlar numerosos hiperparámetros.
+- Permite ajustar numerosos hiperparámetros.
 - Puede utilizar árboles de decisión como modelos base.
 
-## 11.2. Implementaciones conocidas
+## 13.2. Implementaciones conocidas
 
 - Gradient Boosting de Scikit-learn.
 - XGBoost.
 - LightGBM.
 - CatBoost.
 
-Estas implementaciones tienen características y requisitos diferentes.
+Estas implementaciones presentan diferencias de funcionamiento y rendimiento.
 
-## 11.3. Limitaciones
+## 13.3. Limitaciones
 
 - Puede presentar sobreajuste.
-- Requiere ajustar hiperparámetros.
-- Puede resultar menos interpretable.
-- No siempre supera a algoritmos más sencillos.
+- Requiere ajustar cuidadosamente sus parámetros.
+- Puede resultar computacionalmente costoso.
+- Su interpretación puede ser compleja.
 
 ---
 
-# 12. Redes neuronales para clasificación
+# 14. Support Vector Regression (SVR)
 
-Las **redes neuronales artificiales** utilizan capas de unidades computacionales que transforman información mediante parámetros aprendidos.
+**Support Vector Regression** adapta conceptos de Support Vector Machines a problemas de regresión.
 
-Pueden utilizarse para clasificación binaria, multiclase y multietiqueta.
+Busca una función que aproxime los valores objetivo considerando un margen de tolerancia para los errores.
 
-## 12.1. Aplicaciones
+## 14.1. Características
 
-- Clasificación de imágenes.
-- Procesamiento de lenguaje natural.
-- Reconocimiento de patrones.
-- Clasificación de datos tabulares.
+- Puede representar relaciones lineales y no lineales.
+- Permite utilizar funciones kernel.
+- Puede funcionar bien en determinados problemas con numerosas características.
 
-## 12.2. Ventajas
+## 14.2. Limitaciones
 
-- Pueden aprender relaciones complejas.
+- Es sensible a la escala de las variables.
+- Puede ser costoso con datasets grandes.
+- Requiere ajustar hiperparámetros.
+- Puede resultar menos interpretable que una regresión lineal.
+
+### Hiperparámetros habituales
+
+- `C`: controla la regularización.
+- `epsilon`: define el margen de tolerancia.
+- `kernel`: determina la función utilizada para representar relaciones.
+
+---
+
+# 15. K-Nearest Neighbors Regressor
+
+**K-Nearest Neighbors (KNN)** también puede utilizarse para regresión.
+
+En lugar de predecir una categoría, estima un valor numérico utilizando observaciones cercanas.
+
+## 15.1. Funcionamiento
+
+Para una nueva observación:
+
+1. Calcula distancias respecto de ejemplos conocidos.
+2. Identifica los `k` vecinos más cercanos.
+3. Combina sus valores objetivo, habitualmente mediante un promedio.
+
+## 15.2. Ventajas
+
+- Conceptualmente sencillo.
+- Puede representar relaciones no lineales.
+- No requiere aprender una función paramétrica compleja.
+
+## 15.3. Limitaciones
+
+- Es sensible a la escala.
+- Puede resultar costoso durante la predicción.
+- Depende de la distancia utilizada.
+- Puede verse afectado por variables irrelevantes.
+
+---
+
+# 16. Redes neuronales para regresión
+
+Las **redes neuronales artificiales** también pueden utilizarse para estimar valores numéricos.
+
+Durante el entrenamiento ajustan parámetros para aprender relaciones entre características y resultados.
+
+## 16.1. Aplicaciones
+
+- Predicción de demanda.
+- Estimación de valores.
+- Pronósticos.
+- Modelado de relaciones complejas.
+
+## 16.2. Ventajas
+
+- Pueden aprender relaciones no lineales complejas.
 - Permiten trabajar con diferentes tipos de datos.
-- Son fundamentales en numerosos sistemas modernos de inteligencia artificial.
+- Pueden representar numerosas interacciones.
 
-## 12.3. Limitaciones
+## 16.3. Limitaciones
 
-- Pueden requerir grandes cantidades de datos.
+- Pueden requerir más datos.
 - Su entrenamiento puede ser costoso.
 - Requieren ajustar numerosos parámetros.
 - Su interpretación puede resultar difícil.
@@ -457,51 +575,54 @@ En problemas tabulares tradicionales, modelos más sencillos pueden ofrecer resu
 
 ---
 
-# 13. Comparación de algoritmos
+# 17. Comparación de algoritmos de regresión
 
 | Algoritmo | Interpretabilidad | Relaciones no lineales | Característica principal |
 |---|---|---|---|
-| Logistic Regression | Alta | Con transformaciones | Modelo lineal probabilístico. |
-| Decision Tree | Alta en árboles pequeños | Sí | Reglas de decisión. |
+| Linear Regression | Alta | No directamente | Modelo lineal sencillo. |
+| Polynomial Regression | Media | Sí | Incorpora términos polinómicos. |
+| Ridge | Alta | No directamente | Regularización L2. |
+| Lasso | Alta | No directamente | Regularización L1. |
+| Elastic Net | Alta | No directamente | Combina L1 y L2. |
+| Decision Tree | Media-alta en árboles pequeños | Sí | Reglas de decisión. |
 | Random Forest | Media-baja | Sí | Conjunto de árboles. |
-| SVM | Media-baja | Según kernel | Fronteras de decisión. |
-| KNN | Media | Sí | Vecinos cercanos. |
-| Naive Bayes | Media | Según variante | Modelo probabilístico. |
 | Gradient Boosting | Media-baja | Sí | Aprendizaje secuencial. |
+| SVR | Media-baja | Según kernel | Márgenes y funciones kernel. |
+| KNN Regressor | Media | Sí | Vecinos cercanos. |
 | Redes neuronales | Generalmente baja | Sí | Representaciones aprendidas. |
 
-La complejidad del algoritmo no determina automáticamente su calidad.
+**Un algoritmo más complejo no garantiza mejores predicciones.**
 
-**Un modelo sencillo puede resultar más apropiado que uno complejo cuando ofrece resultados suficientes y mayor facilidad de interpretación.**
+La selección debe realizarse mediante evaluación y comparación.
 
 ---
 
-# 14. Proceso de entrenamiento de un clasificador
+# 18. Proceso de entrenamiento de un modelo de regresión
 
-El desarrollo de un modelo de clasificación comprende diferentes etapas.
+El desarrollo de un modelo de regresión comprende diferentes etapas.
 
-## 14.1. Definir el problema
+## 18.1. Definir el problema
 
-Debemos establecer:
+Debemos identificar:
 
-- Qué categoría queremos predecir.
-- Qué significa cada clase.
-- Cuándo se realizará la predicción.
+- Qué valor queremos estimar.
+- Para qué período.
+- Qué información estará disponible.
 - Qué decisiones utilizarán los resultados.
 - Qué consecuencias tendrán los errores.
 
-## 14.2. Obtener y comprender los datos
+## 18.2. Obtener y comprender los datos
 
 Necesitamos revisar:
 
 - Origen.
 - Calidad.
 - Cobertura.
-- Distribución de categorías.
+- Distribuciones.
 - Variables disponibles.
-- Posibles sesgos.
+- Posibles valores extremos.
 
-## 14.3. Preparar los datos
+## 18.3. Preparar los datos
 
 La preparación puede incluir:
 
@@ -510,266 +631,265 @@ La preparación puede incluir:
 - Corrección de inconsistencias.
 - Codificación de variables categóricas.
 - Escalado cuando corresponda.
-- Selección de características.
+- Creación de características.
 
-Las transformaciones que aprenden estadísticas deben ajustarse exclusivamente con datos de entrenamiento.
+Las transformaciones que aprenden estadísticas deben ajustarse exclusivamente utilizando los datos de entrenamiento.
 
-## 14.4. Separar entrenamiento y prueba
+## 18.4. Separar entrenamiento y prueba
 
 Una separación habitual puede ser:
 
 - 80 % entrenamiento.
 - 20 % prueba.
 
-También podemos utilizar validación cruzada o conjuntos de validación.
+También podemos utilizar conjuntos de validación o validación cruzada.
 
-La proporción depende del problema y de la cantidad de datos.
+La proporción depende del problema y de los datos disponibles.
 
-En clasificación, puede resultar apropiada una separación estratificada para conservar proporciones similares de las categorías.
+En problemas temporales debemos respetar el orden cronológico.
 
-Cuando existen datos temporales o registros relacionados, debemos utilizar una estrategia de separación que respete esas características.
+## 18.5. Entrenar modelos
 
-## 14.5. Entrenar
+Podemos entrenar diferentes algoritmos utilizando los mismos datos de desarrollo.
 
-El algoritmo utiliza ejemplos etiquetados para aprender patrones.
+## 18.6. Evaluar
 
-## 14.6. Evaluar
+Comparamos las predicciones con los valores reales mediante métricas apropiadas.
 
-El modelo se evalúa utilizando datos que no participaron en el ajuste.
+## 18.7. Comparar
 
-## 14.7. Comparar
+Evaluamos los modelos utilizando criterios consistentes.
 
-Podemos entrenar diferentes algoritmos y comparar sus resultados utilizando criterios consistentes.
-
----
-
-# 15. Matriz de confusión
-
-La **matriz de confusión (Confusion Matrix)** permite comparar las categorías reales con las predicciones realizadas por un modelo.
-
-En clasificación binaria encontramos cuatro resultados.
-
-| | Predicho positivo | Predicho negativo |
-|---|---|---|
-| **Real positivo** | True Positive (TP) | False Negative (FN) |
-| **Real negativo** | False Positive (FP) | True Negative (TN) |
-
-### True Positive (TP)
-
-El modelo predice correctamente un caso positivo.
-
-Ejemplo: predice incumplimiento y el préstamo efectivamente incumple.
-
-### True Negative (TN)
-
-El modelo predice correctamente un caso negativo.
-
-Ejemplo: predice ausencia de incumplimiento y el préstamo no incumple.
-
-### False Positive (FP)
-
-El modelo predice incorrectamente un caso positivo.
-
-Ejemplo: predice incumplimiento, pero el préstamo no incumple.
-
-### False Negative (FN)
-
-El modelo predice incorrectamente un caso negativo.
-
-Ejemplo: predice ausencia de incumplimiento, pero el préstamo incumple.
-
-**Los falsos positivos y falsos negativos pueden tener consecuencias muy diferentes para el negocio.**
+No debemos seleccionar un modelo utilizando repetidamente el conjunto de prueba final.
 
 ---
 
-# 16. Accuracy
+# 19. ¿Qué es el error de predicción?
 
-**Accuracy** representa la proporción total de predicciones correctas.
+En regresión, el error representa la diferencia entre el valor real y el valor estimado.
+
+**Error = Valor real - Valor predicho**
+
+### Ejemplo
+
+- Valor real: 12.000 operaciones.
+- Valor predicho: 11.500 operaciones.
+
+**Error = +500 operaciones**
+
+El modelo subestimó el resultado.
+
+Si hubiera predicho 12.500:
+
+**Error = -500 operaciones**
+
+El modelo habría sobreestimado el resultado.
+
+El signo indica la dirección del error.
+
+Para evaluar el desempeño general necesitamos medir también su magnitud.
+
+---
+
+# 20. Mean Absolute Error (MAE)
+
+El **MAE (Error Absoluto Medio)** representa el promedio de los valores absolutos de los errores.
 
 Su fórmula es:
 
-**Accuracy = (TP + TN) / (TP + TN + FP + FN)**
+**MAE = (1/n) × Σ |Valor real - Valor predicho|**
 
-### Ejemplo
+## 20.1. Interpretación
 
-Supongamos que un modelo clasifica correctamente 930 de 1.000 préstamos.
+Supongamos que obtenemos:
 
-**Accuracy = 93 %**
+**MAE = 450 operaciones**
 
-Esto significa que acertó el 93 % de las clasificaciones.
+Esto significa que el error absoluto promedio es de 450 operaciones.
 
-Sin embargo, no indica cómo se distribuyen los errores entre las categorías.
+El MAE se expresa en las mismas unidades que la variable objetivo.
 
----
+## 20.2. Ventajas
 
-# 17. Precision
+- Es fácil de interpretar.
+- Utiliza las unidades originales.
+- No eleva los errores al cuadrado.
 
-**Precision** mide qué proporción de las predicciones positivas fue correcta.
+## 20.3. Limitaciones
 
-**Precision = TP / (TP + FP)**
-
-### Ejemplo
-
-Supongamos que el modelo identifica 70 préstamos como posibles incumplimientos.
-
-De ellos, solamente 30 realmente incumplieron.
-
-**Precision = 30 / 70 = 42,86 %**
-
-Esto significa que aproximadamente el 42,86 % de las predicciones positivas fue correcto.
-
-Precision resulta importante cuando los falsos positivos tienen consecuencias relevantes.
+- No distingue entre sobreestimaciones y subestimaciones.
+- No penaliza los errores grandes tan intensamente como MSE o RMSE.
+- No describe por sí solo la distribución de errores.
 
 ---
 
-# 18. Recall
+# 21. Mean Squared Error (MSE)
 
-**Recall**, también denominado sensibilidad, mide qué proporción de los casos realmente positivos fue identificada.
+El **MSE (Error Cuadrático Medio)** representa el promedio de los errores elevados al cuadrado.
 
-**Recall = TP / (TP + FN)**
+**MSE = (1/n) × Σ (Valor real - Valor predicho)²**
 
-### Ejemplo
+## 21.1. Interpretación
 
-Supongamos que realmente ocurrieron 60 incumplimientos.
-
-El modelo identificó correctamente 30.
-
-**Recall = 30 / 60 = 50 %**
-
-Esto significa que el modelo detectó solamente la mitad de los incumplimientos reales.
-
-Recall resulta especialmente importante cuando los falsos negativos tienen consecuencias relevantes.
-
----
-
-# 19. F1-score
-
-El **F1-score** combina Precision y Recall mediante su media armónica.
-
-**F1 = 2 × (Precision × Recall) / (Precision + Recall)**
-
-### Ejemplo
-
-Si tenemos:
-
-- Precision = 42,86 %.
-- Recall = 50 %.
-
-Entonces:
-
-**F1-score ≈ 46,15 %**
-
-Esta métrica permite considerar conjuntamente ambas dimensiones.
-
-Sin embargo, no incorpora directamente los costos económicos de los errores.
-
----
-
-# 20. El problema de las clases desbalanceadas
-
-Un dataset está desbalanceado cuando algunas categorías aparecen con mucha mayor frecuencia que otras.
-
-### Ejemplo
-
-Supongamos que tenemos:
-
-- 9.900 préstamos sin incumplimiento.
-- 100 préstamos con incumplimiento.
-
-Un modelo que prediga siempre ausencia de incumplimiento obtendrá:
-
-**Accuracy = 99 %**
-
-Pero no identificará ningún incumplimiento.
-
-Por eso, una exactitud elevada puede resultar engañosa.
-
-En estos escenarios conviene analizar:
-
-- Precision.
-- Recall.
-- F1-score.
-- Matriz de confusión.
-- Métricas basadas en curvas ROC o Precision-Recall, cuando corresponda.
-
----
-
-# 21. Probabilidades y umbrales
-
-Muchos clasificadores pueden producir puntuaciones o probabilidades estimadas.
-
-Para convertirlas en categorías necesitamos aplicar un criterio de decisión.
+Al elevar los errores al cuadrado, los errores grandes reciben una penalización mayor.
 
 Por ejemplo:
 
-- Probabilidad inferior a 0,5 → Clase 0.
-- Probabilidad igual o superior a 0,5 → Clase 1.
+- Error de 10 → error cuadrático de 100.
+- Error de 100 → error cuadrático de 10.000.
 
-Pero el umbral puede modificarse.
+## 21.2. Limitación
 
-### ¿Qué sucede al reducir el umbral?
+El resultado se expresa en unidades al cuadrado.
 
-En general:
-
-- Aumenta la cantidad de casos clasificados como positivos.
-- Puede aumentar Recall.
-- También pueden aumentar los falsos positivos.
-
-### ¿Qué sucede al aumentar el umbral?
-
-En general:
-
-- Disminuye la cantidad de predicciones positivas.
-- Puede reducir los falsos positivos.
-- También pueden aumentar los falsos negativos.
-
-La selección del umbral debe considerar el objetivo y los costos de los errores.
-
-No debería elegirse utilizando el conjunto de prueba final.
+Por eso, puede resultar menos intuitivo para comunicar resultados de negocio.
 
 ---
 
-# 22. Sobreajuste y generalización
+# 22. Root Mean Squared Error (RMSE)
 
-El **sobreajuste (Overfitting)** ocurre cuando un modelo aprende excesivamente las particularidades del conjunto de entrenamiento.
+El **RMSE (Raíz del Error Cuadrático Medio)** es la raíz cuadrada del MSE.
 
-Puede obtener excelentes resultados sobre esos registros y comportarse mal frente a datos nuevos.
+**RMSE = √MSE**
+
+El resultado vuelve a expresarse en las unidades originales.
+
+## 22.1. Interpretación
+
+Supongamos que obtenemos:
+
+**RMSE = 720 operaciones**
+
+Esto representa una medida del tamaño de los errores que otorga mayor peso a las desviaciones grandes.
+
+No significa que todos los errores sean de 720 operaciones.
+
+## 22.2. Comparación entre MAE y RMSE
+
+| Característica | MAE | RMSE |
+|---|---|---|
+| Mide | Error absoluto promedio. | Raíz del error cuadrático promedio. |
+| Unidad | Igual a la variable objetivo. | Igual a la variable objetivo. |
+| Sensibilidad a errores grandes | Menor. | Mayor. |
+| Interpretación | Más directa. | Destaca errores elevados. |
 
 ### Ejemplo
 
-| Conjunto | Accuracy |
+| Modelo | MAE | RMSE |
+|---|---:|---:|
+| A | 400 | 900 |
+| B | 450 | 600 |
+
+El modelo A presenta menor error absoluto promedio.
+
+El modelo B presenta menor RMSE.
+
+Esto podría indicar que el modelo A comete algunos errores especialmente grandes.
+
+La elección depende de qué errores resultan más importantes para el negocio.
+
+---
+
+# 23. Coeficiente de determinación (R²)
+
+El **R²** compara el error cuadrático del modelo con el de una referencia basada en la media de los valores reales.
+
+Su fórmula habitual es:
+
+**R² = 1 - (Suma de errores cuadrados / Suma total de cuadrados)**
+
+## 23.1. Interpretación
+
+- `R² = 1`: predicciones perfectas.
+- `R² = 0`: desempeño equivalente a predecir la media observada.
+- `R² < 0`: desempeño inferior al de esa referencia.
+
+Un R² elevado puede indicar un buen ajuste.
+
+Sin embargo, no garantiza que el modelo sea adecuado para el negocio.
+
+## 23.2. Limitaciones
+
+- No expresa directamente el tamaño de los errores.
+- No demuestra causalidad.
+- Puede resultar engañoso si se interpreta de manera aislada.
+- Depende del contexto y de los datos evaluados.
+
+---
+
+# 24. Análisis de residuos
+
+Los **residuos** son las diferencias entre los valores observados y las predicciones.
+
+Analizarlos permite investigar errores sistemáticos.
+
+## 24.1. ¿Qué podemos observar?
+
+- Errores que aumentan con el valor predicho.
+- Tendencias no capturadas.
+- Valores extremos.
+- Diferencias entre segmentos.
+- Patrones temporales.
+
+### Ejemplo bancario
+
+Un modelo podría estimar correctamente el volumen de operaciones de sucursales pequeñas, pero subestimar sistemáticamente el volumen de las sucursales más grandes.
+
+Una métrica global podría ocultar ese comportamiento.
+
+## 24.2. Visualizaciones habituales
+
+- Valores reales versus predichos.
+- Residuos versus predicciones.
+- Histograma de residuos.
+- Errores por segmento.
+- Evolución temporal de los errores.
+
+Estas visualizaciones complementan las métricas numéricas.
+
+---
+
+# 25. Sobreajuste y generalización
+
+El **sobreajuste (Overfitting)** ocurre cuando un modelo aprende excesivamente las particularidades del conjunto de entrenamiento.
+
+Puede obtener resultados excelentes sobre esos registros y comportarse mal frente a nuevas observaciones.
+
+### Ejemplo
+
+| Conjunto | MAE |
 |---|---:|
-| Entrenamiento | 99 % |
-| Prueba | 72 % |
+| Entrenamiento | 100 |
+| Prueba | 850 |
 
 Esta diferencia podría indicar sobreajuste.
 
 ### Estrategias para reducirlo
 
-- Limitar la complejidad.
+- Limitar complejidad.
 - Aplicar regularización.
 - Utilizar validación cruzada.
 - Ajustar hiperparámetros.
 - Obtener datos representativos.
-- Revisar las características utilizadas.
+- Revisar las características.
 
-También puede existir **Underfitting**, cuando el modelo es demasiado limitado para aprender los patrones relevantes.
+También puede existir **Underfitting**, cuando el modelo es demasiado limitado para aprender las relaciones relevantes.
 
 ---
 
-# 23. Data Leakage
+# 26. Data Leakage
 
 La **fuga de información (Data Leakage)** ocurre cuando información que no debería estar disponible influye indebidamente en el entrenamiento o la evaluación.
 
 ### Ejemplo bancario
 
-Queremos predecir incumplimiento al momento de otorgar un préstamo.
+Queremos predecir el volumen de operaciones del próximo mes.
 
-Pero incluimos una variable que registra la fecha en que posteriormente ocurrió el incumplimiento.
+Pero incluimos como feature el volumen real de ese mismo mes.
 
 El modelo estaría utilizando información futura.
 
-Esto puede producir resultados artificialmente elevados.
+Esto podría producir métricas artificialmente elevadas.
 
 ### Prevención
 
@@ -777,13 +897,13 @@ Esto puede producir resultados artificialmente elevados.
 - Excluir información futura.
 - Separar correctamente entrenamiento y prueba.
 - Ajustar transformaciones solamente con entrenamiento.
-- Evitar que registros relacionados contaminen la evaluación.
+- Respetar el orden temporal cuando corresponda.
 
-**Un modelo no debe aprender información que no estará disponible cuando tenga que realizar predicciones reales.**
+**Un modelo no debe utilizar información que no estará disponible cuando tenga que realizar predicciones reales.**
 
 ---
 
-# 24. Pipelines de clasificación
+# 27. Pipelines de regresión
 
 Un pipeline permite organizar de manera reproducible las operaciones necesarias para preparar datos y utilizar un modelo.
 
@@ -793,7 +913,7 @@ Puede incluir:
 2. Tratamiento de valores faltantes.
 3. Codificación de categorías.
 4. Escalado.
-5. Entrenamiento del clasificador.
+5. Entrenamiento del regresor.
 6. Generación de predicciones.
 
 En Python, Scikit-learn proporciona herramientas para construir pipelines.
@@ -804,24 +924,24 @@ También ayuda a reducir determinadas formas de fuga de información.
 
 ---
 
-# 25. Clasificación asistida por inteligencia artificial
+# 28. Regresión asistida por inteligencia artificial
 
-Los agentes de IA pueden colaborar durante diferentes etapas del desarrollo de clasificadores.
+Los agentes de IA pueden colaborar durante diferentes etapas del desarrollo de modelos de regresión.
 
 Por ejemplo:
 
-- Identificar features y labels.
-- Analizar distribuciones de clases.
+- Identificar features y target.
+- Analizar distribuciones.
 - Proponer algoritmos.
 - Generar código Python.
 - Preparar datos.
 - Entrenar modelos, cuando disponen de herramientas de ejecución.
 - Calcular métricas.
-- Construir matrices de confusión.
+- Analizar residuos.
 - Comparar resultados.
 - Explicar errores.
 
-## 25.1. El agente Analyst
+## 28.1. El agente Analyst
 
 El agente Analyst de Microsoft 365 Copilot puede asistir en tareas de análisis de datos.
 
@@ -831,7 +951,7 @@ Sin embargo, debemos verificar que los procedimientos realmente se ejecuten sobr
 
 No debemos asumir que todas las bibliotecas o algoritmos estarán disponibles en cualquier configuración.
 
-## 25.2. Código reutilizable
+## 28.2. Código reutilizable
 
 Cuando el código generado está disponible, podemos:
 
@@ -846,84 +966,91 @@ El código debe revisarse y probarse antes de reutilizarse en procesos productiv
 
 ---
 
-# 26. Clasificación y decisiones de negocio
+# 29. Regresión y decisiones de negocio
 
-Un modelo puede presentar excelentes métricas y, sin embargo, resultar inadecuado para el negocio.
+Un modelo puede presentar métricas favorables y, sin embargo, resultar inadecuado para el negocio.
 
-Supongamos que desarrollamos un clasificador de riesgo crediticio.
+Supongamos que desarrollamos un modelo para estimar el volumen mensual de operaciones de una sucursal.
 
 Antes de utilizarlo debemos comprender:
 
 - Qué decisiones apoyará.
-- Quién interpretará los resultados.
-- Qué consecuencias tienen los falsos positivos.
-- Qué consecuencias tienen los falsos negativos.
-- Qué información adicional se necesita.
-- Cómo se validará su comportamiento.
-- Qué restricciones operativas y regulatorias existen.
+- Quién interpretará las predicciones.
+- Qué consecuencias tiene sobreestimar.
+- Qué consecuencias tiene subestimar.
+- Qué nivel de error resulta aceptable.
+- Cómo se integrará en los procesos.
+- Cómo se monitoreará su comportamiento.
 
-La evaluación técnica es necesaria, pero no suficiente.
+Por ejemplo:
 
-**El mejor modelo no es necesariamente el que obtiene mayor Accuracy, sino aquel cuyo desempeño resulta adecuado para el problema y las consecuencias de sus errores.**
+**Subestimar la demanda** podría provocar falta de capacidad operativa.
 
-En aplicaciones financieras, los resultados requieren además validación, supervisión humana y controles de gobernanza apropiados.
+**Sobreestimarla** podría producir asignaciones innecesarias de recursos.
+
+Por eso, el mejor modelo no es necesariamente el que obtiene el menor error promedio.
+
+También debemos considerar la distribución de errores y sus consecuencias.
 
 ---
 
-# 27. Conclusiones
+# 30. Conclusiones
 
-La clasificación es una de las principales técnicas de aprendizaje supervisado.
+La regresión es una de las principales técnicas de aprendizaje supervisado.
 
-Permite aprender patrones a partir de ejemplos etiquetados para clasificar nuevas observaciones.
+Permite aprender relaciones entre variables para estimar valores numéricos.
 
 Entre sus algoritmos más conocidos encontramos:
 
-- Logistic Regression.
-- Decision Tree.
-- Random Forest.
-- Support Vector Machine.
-- K-Nearest Neighbors.
-- Naive Bayes.
-- Gradient Boosting.
+- Linear Regression.
+- Polynomial Regression.
+- Ridge.
+- Lasso.
+- Elastic Net.
+- Decision Tree Regressor.
+- Random Forest Regressor.
+- Gradient Boosting Regressor.
+- Support Vector Regression.
+- K-Nearest Neighbors Regressor.
 - Redes neuronales.
 
 Cada algoritmo presenta características, ventajas y limitaciones diferentes.
 
 La evaluación requiere analizar métricas como:
 
-- Accuracy.
-- Precision.
-- Recall.
-- F1-score.
+- MAE.
+- MSE.
+- RMSE.
+- R².
 
-También debemos comprender la matriz de confusión, el desbalance de clases, el sobreajuste y la fuga de información.
+También debemos comprender el comportamiento de los residuos, el sobreajuste y la fuga de información.
 
-La inteligencia artificial puede ayudarnos a desarrollar y comparar clasificadores, pero no reemplaza la necesidad de comprender los datos ni de validar los resultados.
+La inteligencia artificial puede ayudarnos a desarrollar y comparar modelos, pero no reemplaza la necesidad de comprender los datos ni de validar los resultados.
 
-**El objetivo no es construir el clasificador más complejo, sino desarrollar un modelo confiable que contribuya a resolver un problema real.**
+**El objetivo no es construir el regresor más complejo, sino desarrollar un modelo que produzca estimaciones suficientemente confiables para apoyar decisiones reales.**
 
 ---
 
 # Conceptos clave
 
-- **Clasificación:** predicción de categorías.
-- **Clasificación binaria:** dos categorías posibles.
-- **Clasificación multiclase:** más de dos categorías excluyentes.
-- **Clasificación multietiqueta:** varias categorías simultáneas.
+- **Regresión:** estimación de valores numéricos.
 - **Feature:** variable de entrada.
-- **Label:** variable objetivo.
-- **Logistic Regression:** algoritmo de clasificación probabilística.
-- **Decision Tree:** árbol de decisión.
-- **Random Forest:** conjunto de árboles.
-- **SVM:** Support Vector Machine.
-- **KNN:** K-Nearest Neighbors.
-- **Naive Bayes:** clasificador probabilístico.
+- **Target:** variable objetivo numérica.
+- **Linear Regression:** regresión lineal.
+- **Polynomial Regression:** regresión polinómica.
+- **Ridge:** regularización L2.
+- **Lasso:** regularización L1.
+- **Elastic Net:** combinación de regularización L1 y L2.
+- **Decision Tree Regressor:** árbol de regresión.
+- **Random Forest Regressor:** conjunto de árboles.
 - **Gradient Boosting:** aprendizaje conjunto secuencial.
-- **Matriz de confusión:** comparación entre categorías reales y predichas.
-- **Accuracy:** proporción total de aciertos.
-- **Precision:** proporción de predicciones positivas correctas.
-- **Recall:** proporción de positivos reales identificados.
-- **F1-score:** media armónica de Precision y Recall.
+- **SVR:** Support Vector Regression.
+- **KNN Regressor:** regresión basada en vecinos cercanos.
+- **MAE:** error absoluto medio.
+- **MSE:** error cuadrático medio.
+- **RMSE:** raíz del error cuadrático medio.
+- **R²:** coeficiente de determinación.
+- **Residuo:** diferencia entre valor real y predicho.
 - **Overfitting:** sobreajuste.
 - **Underfitting:** subajuste.
 - **Data Leakage:** fuga de información.

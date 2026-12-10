@@ -4,6 +4,8 @@
 
 # Machine Learning
 
+## Metricas
+
 * Vamos a analizar un poco el tema de las metricas
   
 * Vasmoa a utilizar el excel que tengo preparado en este repositorio Resultados_Modelo_Crediticio.xls
@@ -114,4 +116,38 @@ Mi recomendación: no utilizar este modelo como único criterio de aprobación c
 
 ```
 Si fuera muy riesgoso para mi negocio que haya clientes que no paguen y no lo pueda detectectar. Crees que mi modelo es efectivo?
+```
+
+> Aca claramente no es efectivo el modelo
+
+* Otra pregunta de negocio
+
+```
+Si para mi lo verdaderamennte importante fuera que el modelo acierte si paga o no independientemente de la tasa de morososo. En ese caso el modelo es efectivo?. Independiente de lo otro. Si o no
+```
+
+* Conclusion
+  * La efectividad del modelo no depende de una sola metrica. Hay verlas a todas
+  * Lo importante una vez que tengo las metricas son las preguntas que yo le hago para el modelo de IA
+
+
+## Modelo Clasificacion
+
+* Voy a utilizar el archivo Riesgo_Crediticio
+
+* Voy a iniciar una sesion nueva del agente Analista
+
+* Analizamos el dataset
+
+```
+Analizar y describir el Dataset.
+```
+
+> [!NOTE]
+> Vamos a suponer que este documento contiene solamente los datos de entreamiento. Los datos de prueba lso tengo en otro archivo
+
+* Seleccionar Features y Labes
+
+```
+Separame las columnas objetivo, labes, los que voy a usar para predecir (features) y que columnas no voy a utilizar en el entrenamiento.
 ```

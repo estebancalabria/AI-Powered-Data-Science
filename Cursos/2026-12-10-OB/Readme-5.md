@@ -165,5 +165,5 @@ Si quisiera que el modelo me pueda explicar la decision que voy a tomar tambien 
 * Entrenar un Radom Forrest.
 
 ```
-Quiero que entrenes un modelo de perdiccion random forrest para predecil el incumplimiento. Quiero que me guardes el modelo para que yo lo pueda descargar y utilizar para hacer predicciones
+Quiero que entrenes un modelo de perdiccion random forrest para predecil el incumplimiento. Quiero que me guardes el modelo para que yo lo pueda descargar y utilizar para hacer predicciones. Utiliza Sckit-learn y quiero tambien el codigo en python que utlizaste para entrenar el modelo ademas del archivo del modelo. 
 ```

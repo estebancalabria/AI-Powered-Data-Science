@@ -535,7 +535,15 @@ Generar con Matplotlib un grafico de barras horizontales con la suma de monto po
 
 <img width="1417" height="736" alt="image" src="https://github.com/user-attachments/assets/880db586-a072-4121-aac0-50a17346a3c2" />
 
+# Grafico de BoxPlot
 
+* Prompt
 
+```
+Gener un boxplot en MatPlotLiv que muestre la distribucion del monton entre sucursales. Identidicar medianas y valores atipicos.
+```
+* Grafico
+
+  
  
 ## Grafico de Pie

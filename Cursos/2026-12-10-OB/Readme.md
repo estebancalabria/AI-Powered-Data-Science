@@ -1,4 +1,4 @@
-Ciencia de Datos Potenciada con IA
+# Ciencia de Datos Potenciada con IA
 
 # Programa
 
@@ -523,5 +523,12 @@ plt.show()
 > [!NOTE]
 > TIP: Super importante ir guardandonos los codigos para poder probarlos con otros excel con las mismas columnas o con mas datos
 
+## Grafico de barras horizontales
+
+* Prompt
+
+```
+Generar con Matplotlib un grafico de barras horizontales con la suma de monto por producto ordenado de mayor a menor
+```
  
 ## Grafico de Pie

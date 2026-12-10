@@ -144,10 +144,16 @@ Analizar y describir el Dataset.
 ```
 
 > [!NOTE]
-> Vamos a suponer que este documento contiene solamente los datos de entreamiento. Los datos de prueba lso tengo en otro archivo
+> Vamos a suponer que este documento contiene solamente los datos de entreamiento. Los datos de prueba los tengo en otro archivo
 
 * Seleccionar Features y Labes
 
 ```
 Separame las columnas objetivo, labes, los que voy a usar para predecir (features) y que columnas no voy a utilizar en el entrenamiento.
+```
+
+* Elegir un modelo para entrenar
+
+```
+A partir de los datos quiero que me sugieras un modelo para entrenar. Todos los datos provistos cooresponden a datos de entrenamiento que ya han pasado por un proceso de limpieza de datos
 ```

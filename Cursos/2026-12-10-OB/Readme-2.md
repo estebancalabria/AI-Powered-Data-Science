@@ -22,4 +22,3 @@ Creame un mapa de calor en matplotlib que muestre el porcenje de operaciones rec
 
 * Grafico
 
-* 

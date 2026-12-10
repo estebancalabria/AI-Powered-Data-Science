@@ -228,3 +228,10 @@ Conservá el modelo y las asignaciones para analizarlos posteriormente.
 
 No interpretes todavía los perfiles comerciales de los grupos.
 ```
+
+* Una vez que tenemos el clustering podemos continuar con la interpretacion y las preguntas de negocios
+
+```
+Interpretame los resultados y dales un nombre a cada cluster de acuerdo a las caractersiticas princpales de los clientes que lo componen
+...
+```

@@ -241,3 +241,35 @@ print(montos_por_sucursal)
 ```
 Cual es el producto mas rentable para el banco? Quiero saberlo analizando los montos por producto y ordenandolos de mayor a menor.  Usa solo los datos diponilbes en la planilla
 ```
+
+```
+Cuantas operaciones hay por sucursal?
+```
+
+## Algunas preguntas utiles e Interesantes
+
+```
+Actuá como un analista de datos con experiencia en estrategia de negocios.
+
+A partir de los datos del archivo Excel adjunto, identificá **10 KPI y preguntas de negocio relevantes** que podamos explorar para obtener información útil para la toma de decisiones estratégicas.
+
+Para cada propuesta, indicá:
+
+- **KPI:** Nombre del indicador.
+- **Pregunta de negocio:** ¿Qué queremos descubrir?
+- **Valor estratégico:** ¿Para qué nos serviría conocer esta información?
+
+**Instrucciones:**
+- Priorizá los indicadores que aporten mayor valor al negocio.
+- Considerá aspectos como rentabilidad, comportamiento de clientes, productos, operaciones y tendencias, siempre que los datos lo permitan.
+- Proponé únicamente indicadores que puedan calcularse con las columnas disponibles.
+- No inventes datos ni supongas que existen variables que no están presentes.
+- No realices todavía los cálculos ni generes gráficos.
+- No modifiques el archivo original.
+
+**Formato de respuesta:**
+- Presentá exactamente 10 propuestas.
+- Utilizá bullets cortos y concretos.
+- Evitá explicaciones extensas.
+- Ordená las propuestas de mayor a menor relevancia estratégica.
+```

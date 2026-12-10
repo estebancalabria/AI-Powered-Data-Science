@@ -35,3 +35,83 @@ Utiliza el excel para calcularme estas metricas para poder responder cuestiones 
     * Matriz de confusión
 ```
 
+* La resepuesta del agente analista
+
+```
+Mct Esteban Calabria, a partir de los 1.000 registros del archivo Resultados_Modelo_Crediticio.xlsx, estos son los resultados calculados.
+
+Asumimos que:
+
+0: el cliente paga su crédito.
+1: el cliente incumple el pago (clase positiva).
+1. Métricas del modelo
+Métrica	Resultado	Pregunta de negocio
+Accuracy	93,00 %	¿Qué porcentaje de predicciones fueron correctas?
+Precision	42,86 %	De los clientes identificados como riesgosos, ¿cuántos realmente incumplieron?
+Recall	50,00 %	De los clientes que realmente incumplieron, ¿cuántos detectamos?
+F1-score	46,15 %	¿Qué tan equilibrado es el modelo entre detectar incumplimientos y evitar falsas alarmas?
+
+Resultados calculados directamente del Excel.
+
+2. Matriz de confusión
+Resultado real / Predicción	Paga (0)	No paga (1)
+Paga (0)	900 (TN)	40 (FP)
+No paga (1)	30 (FN)	30 (TP)
+
+Interpretación:
+
+900 verdaderos negativos (TN): clientes que pagaron y fueron correctamente identificados.
+30 verdaderos positivos (TP): clientes que incumplieron y fueron correctamente detectados.
+40 falsos positivos (FP): clientes que habrían pagado, pero fueron clasificados como riesgosos.
+30 falsos negativos (FN): clientes que incumplieron, pero el modelo consideró buenos pagadores.
+3. Análisis de negocio
+Accuracy: 93 %
+
+El modelo acierta en 930 de las 1.000 predicciones.
+
+Sin embargo, 940 clientes realmente pagaron sus créditos.
+
+Un modelo que predijera que todos van a pagar obtendría un Accuracy del 94 %.
+
+Por lo tanto, el 93 % puede resultar engañoso.
+
+Precision: 42,86 %
+
+Cuando el modelo identifica un cliente como riesgoso, solamente acierta en el 42,86 % de los casos.
+
+Problema de negocio: el banco podría rechazar créditos a clientes que realmente habrían pagado.
+
+Recall: 50 %
+
+El modelo identifica solamente a la mitad de los clientes que terminaron incumpliendo.
+
+Problema de negocio: el banco podría otorgar créditos a clientes que posteriormente no pagarían.
+
+F1-score: 46,15 %
+
+El modelo presenta un equilibrio limitado entre Precision y Recall.
+
+Esto confirma que un Accuracy elevado no garantiza una buena capacidad para detectar incumplimientos.
+
+4. Conclusión
+
+El modelo tiene un Accuracy del 93 %, pero solamente detecta el 50 % de los incumplimientos.
+
+Desde la perspectiva bancaria, esto plantea dos riesgos:
+
+Riesgo financiero: otorgar créditos a clientes que terminarán incumpliendo.
+Riesgo comercial: rechazar clientes que habrían cumplido sus obligaciones.
+Pregunta clave para el negocio
+
+¿Qué resulta más costoso para el banco: aprobar un crédito que no se pagará o rechazar un crédito que sí se habría pagado?
+
+La respuesta determinará si debemos priorizar Precision, Recall o una combinación de ambas métricas.
+
+Mi recomendación: no utilizar este modelo como único criterio de aprobación crediticia sin evaluar primero los costos de ambos tipos de error.
+```
+
+* Preguntas del negocio
+
+```
+Si fuera muy riesgoso para mi negocio que haya clientes que no paguen y no lo pueda detectectar. Crees que mi modelo es efectivo?
+```

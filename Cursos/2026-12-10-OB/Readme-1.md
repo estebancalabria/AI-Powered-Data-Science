@@ -565,7 +565,10 @@ Gener un boxplot en MatPlotLiv que muestre la distribucion del monton entre sucu
 
 * Prompt
 ```
-Generar un scatter plot con MatPlotLib donde cada unto represente una sucursal. En el X ponemos la cantidad de operaciones. En el Eje Y ponemos el monto promedio. El size del punto es el total registrado. Utilizar solo las 5 sucursales que mueven mas dinero 
+Generar un scatter plot con MatPlotLib donde cada unto represente una sucursal. En el X ponemos la cantidad de operaciones. En el Eje Y ponemos el monto promedio. El size del punto es el total registrado. Poner las leyendas. Utilizar solo las 5 sucursales que mueven mas dinero 
 ```
 
 * Grafico
+
+<img width="1417" height="736" alt="image" src="https://github.com/user-attachments/assets/219bc1d3-5963-46ce-a95a-84f66b6e2b08" />
+

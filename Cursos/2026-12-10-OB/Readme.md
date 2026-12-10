@@ -42,6 +42,8 @@
 * Otros Tips
  * Cada prompt pasarlo por el agente prompt coach
 
+* Siempre empezar pidiendole a la IA que entienda y contextualice todo 
+
 # Agente Analista
 
 * El Chat comun de copilot no es adecuado para el analisis de datos
@@ -127,3 +129,71 @@ Calculame el monto total por surcusal.
 
 > [!WARN]
 > NO PUEDO ASEGURAR QUE EL COPILOT COMUN USE EL INTERPRETE DE CODIGO Y QUE LOS RESULTADOS SEAN FIABLES
+
+## Agente analista
+
+* Primero  siempre vamps a hacer un analisis prelimar aunque nosotros entendamos bien los datos
+* Esto le da contexto a la IA para entender de que trata todo
+* Identificar supuestos incorrectos de la IA
+
+* Prompt mejorado con Prompt Coach
+```
+Actuá como un analista de datos especializado en análisis exploratorio de datos (EDA).
+
+Analizá el archivo Excel adjunto para comprender su estructura, contenido y potencial analítico.
+
+**Importante:** Esta es una etapa inicial de exploración. No modifiques, elimines ni agregues datos al archivo original.
+
+### 1. Exploración de la estructura
+- Identificá las hojas y tablas disponibles.
+- Indicá la cantidad de registros y columnas de cada tabla.
+- Identificá los nombres de las columnas y sus tipos de datos.
+- Explicá qué representa cada columna desde una perspectiva de negocio.
+- Identificá posibles relaciones entre las columnas.
+
+### 2. Evaluación de la calidad de los datos
+- Identificá valores nulos, vacíos o faltantes.
+- Detectá posibles registros duplicados.
+- Señalá inconsistencias en los formatos o tipos de datos.
+- Identificá valores atípicos o potencialmente incorrectos.
+- Diferenciá los problemas confirmados de las posibles anomalías que requieren revisión.
+
+### 3. Comprensión del negocio
+- Explicá qué tipo de información contiene el archivo.
+- Identificá las principales entidades y variables.
+- Describí qué procesos de negocio podrían estar representados.
+- Señalá posibles limitaciones de los datos disponibles.
+
+### 4. Oportunidades de análisis
+Proponé diferentes análisis que podrían realizarse utilizando exclusivamente la información disponible.
+
+Para cada análisis, indicá:
+- **Nombre del análisis.**
+- **Pregunta de negocio:** ¿Qué queremos descubrir?
+- **Columnas necesarias:** ¿Qué variables utilizaríamos?
+- **Técnica recomendada:** Estadísticas descriptivas, agrupaciones, correlaciones, tendencias temporales, segmentación, etc.
+- **Visualización sugerida:** Gráfico de barras, líneas, dispersión, mapa de calor, etc.
+- **Valor de negocio:** ¿Qué decisiones podría ayudar a tomar?
+
+Priorizá los análisis según su utilidad y viabilidad con los datos disponibles.
+
+### 5. Presentación de resultados
+Organizá tu respuesta en las siguientes secciones:
+
+1. Resumen general del archivo.
+2. Diccionario de datos en formato de tabla.
+3. Evaluación de calidad de los datos.
+4. Interpretación del contexto de negocio.
+5. Propuestas de análisis, ordenadas por prioridad.
+6. Recomendaciones para continuar.
+
+### Restricciones
+- No modifiques el archivo original.
+- No generes ni agregues registros.
+- No inventes información que no esté presente.
+- Diferenciá claramente los hechos observados de las interpretaciones o hipótesis.
+- Si no podés verificar algún aspecto, indicalo explícitamente.
+- No realices todavía los análisis propuestos. Limitate a identificar y explicar las oportunidades.
+
+**Objetivo final:** Obtener una comprensión clara del dataset, evaluar su calidad e identificar qué preguntas de negocio podemos responder antes de comenzar el análisis.
+```

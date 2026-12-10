@@ -397,4 +397,37 @@ Incluí también:
 4. Breve análisis de la evolución económica del país durante 2025, destacando tendencias, variaciones relevantes y posibles relaciones entre los indicadores.
 
 **Importante:** Si un indicador no está disponible para determinado mes o no puede verificarse con fuentes confiables, indicá "No disponible" en lugar de inventar valores.
+
+Como resultado quiero que armes un Ecel
 ```
+
+---
+# BREAK
+Hasta las 11
+---
+
+# EDA (Analisis Exploratorio de Datos)
+
+* Visualizacion de los datos
+* (Datos) -> Informacion
+
+* Matplotlib
+  * Libreria de Python para graficar
+    * https://matplotlib.org/
+    * https://matplotlib.org/stable/gallery/index
+      * Miren la cantidad de graficos que hay
+     
+
+## Grafico de Pie
+
+* Prompt
+
+```
+Haceme en matplotlib un diagrama de Pie donde se vea el monto por sucursal y otro donde se vea el monto por producto basandose solamente en los datos del excel
+```
+
+* Grafico
+
+* Codigo python
+
+* 

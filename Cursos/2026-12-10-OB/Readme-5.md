@@ -203,3 +203,28 @@ Explicá brevemente qué información contiene el dataset.
 
 No ejecutes algoritmos de Machine Learning todavía.
 ```
+
+* Ejecutar el clustering con K-MEans (me adelanto la limpieza y el EDA)
+
+```
+Utilizando las características estandarizadas anteriormente, ejecutá el algoritmo K-Means.
+
+Utilizá Scikit-learn si está disponible.
+
+Configurá:
+
+n_clusters=3.
+random_state=42.
+n_init=10.
+Entrená el modelo y asigná un cluster a cada cliente.
+
+Mostrá:
+
+La cantidad total de clusters.
+La cantidad de clientes asignados a cada cluster.
+El porcentaje de clientes correspondiente a cada grupo.
+Una tabla con algunos clientes y su cluster asignado.
+Conservá el modelo y las asignaciones para analizarlos posteriormente.
+
+No interpretes todavía los perfiles comerciales de los grupos.
+```

@@ -167,3 +167,39 @@ Si quisiera que el modelo me pueda explicar la decision que voy a tomar tambien 
 ```
 Quiero que entrenes un modelo de perdiccion random forrest para predecil el incumplimiento. Quiero que me guardes el modelo para que yo lo pueda descargar y utilizar para hacer predicciones. Utiliza Sckit-learn y quiero tambien el codigo en python que utlizaste para entrenar el modelo ademas del archivo del modelo. 
 ```
+
+> [!NOTE]
+> Lo correcto seria seguir iterando con preguntas del negocio como hicimos antes
+
+* Voy a tratar de usar el agente Analista para con el modelo entrenado hacer una prediccion
+  * Creo una nueva sesion en una solapa nueva del agente analista
+
+```
+Con el archivo del modelo. Como utilizo para hacer una prediccion sin tener que volver a entrenar el modelo.
+```
+
+## Modelo Clustering (Aprendizaje no supervisado)
+
+* Usamos el Excel Clientes_Bancarios_Clustering.xls
+
+* Abrir una nueva sesion del agente analista
+
+* Analizamos y contextualizamos los datos
+
+```
+Analizá el archivo Excel adjunto.
+
+Contiene información sobre 1.000 clientes bancarios.
+
+Realizá una exploración inicial:
+
+Identificá las columnas disponibles.
+Mostrá la cantidad de registros.
+Identificá los tipos de datos.
+Detectá valores faltantes.
+Calculá estadísticas descriptivas de las variables numéricas.
+Identificá posibles valores extremos.
+Explicá brevemente qué información contiene el dataset.
+
+No ejecutes algoritmos de Machine Learning todavía.
+```

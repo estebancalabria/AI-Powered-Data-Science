@@ -423,7 +423,7 @@ Hasta las 11
 * Prompt
 
 ```
-Haceme en matplotlib un diagrama de Pie donde se vea el monto por sucursal y otro donde se vea el monto por producto basandose solamente en los datos del excel
+Haceme en matplotlib un diagrama de Pie donde se vea el monto por sucursal y otro donde se vea el monto por producto basandose solamente en los datos del excel. Los graficos estan ok pero no se ven las leyedas. Utilizar los 5 productos o sucursales con mas monto
 ```
 
 * Grafico

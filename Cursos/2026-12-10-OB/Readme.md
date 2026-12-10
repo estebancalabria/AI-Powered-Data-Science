@@ -530,5 +530,12 @@ plt.show()
 ```
 Generar con Matplotlib un grafico de barras horizontales con la suma de monto por producto ordenado de mayor a menor
 ```
+
+* Grafico
+
+<img width="1417" height="736" alt="image" src="https://github.com/user-attachments/assets/880db586-a072-4121-aac0-50a17346a3c2" />
+
+
+
  
 ## Grafico de Pie

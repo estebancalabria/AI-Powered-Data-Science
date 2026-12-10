@@ -41,31 +41,32 @@ Ingresá el siguiente prompt:
 
 **Prompt:**
 
-> Investigá los principales indicadores económicos de Argentina, Bolivia, Brasil, Chile, Colombia, México, Perú y Uruguay correspondientes al año 2024.
->
-> Necesito recopilar los siguientes indicadores para cada país:
->
-> 1. PIB per cápita en dólares estadounidenses.
-> 2. Crecimiento anual del PIB (%).
-> 3. Inflación anual (%).
-> 4. Tasa de desempleo (%).
-> 5. Población total.
->
-> Priorizá fuentes oficiales y organismos internacionales, especialmente el Banco Mundial, el Fondo Monetario Internacional y las instituciones estadísticas nacionales.
->
-> Realizá una investigación utilizando múltiples fuentes y contrastá los valores cuando encuentres diferencias.
->
-> Presentá los resultados en una tabla estructurada, con una fila por país y una columna por indicador.
->
-> Incluí también:
-> - Fuente de cada indicador.
-> - Enlace a la fuente original.
-> - Año de referencia.
-> - Definición utilizada cuando existan distintas metodologías.
->
-> No inventes valores. Si un indicador no está disponible o no puede verificarse, indicalo expresamente.
->
-> Después de recopilar los datos, explicá brevemente qué diferencias económicas relevantes observás entre los países.
+```
+Investigá los principales indicadores económicos de [PAIS o PAISES si no ESTA ESPECIFICADO PREGUNTAR] correspondientes al año 2025
+
+Necesito recopilar los siguientes indicadores para cada país:
+
+1. PIB per cápita en dólares estadounidenses.
+2. Crecimiento anual del PIB (%).
+3. Inflación anual (%).
+4. Tasa de desempleo (%).
+5. Población total.
+
+Priorizá fuentes oficiales y organismos internacionales, especialmente el Banco Mundial, el Fondo Monetario Internacional y las instituciones estadísticas nacionales.
+
+Realizá una investigación utilizando múltiples fuentes y contrastá los valores cuando encuentres diferencias.
+
+Presentá los resultados en una tabla estructurada, con una fila por país y una columna por indicador.
+
+Incluí también:
+ - Fuente de cada indicador.
+ - Enlace a la fuente original
+ - Año de referencia.
+ - Definición utilizada cuando existan distintas metodologías.
+
+ No inventes valores. Si un indicador no está disponible o no puede verificarse, indicalo expresamente.
+```
+
 
 ### Paso 3. Revisar la investigación
 

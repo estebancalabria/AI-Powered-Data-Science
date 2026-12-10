@@ -97,13 +97,15 @@ Ingresá el siguiente prompt:
 
 **Prompt:**
 
-> Analizá el archivo adjunto.
->
-> Describí su estructura, identificá las columnas disponibles y explicá qué representa cada una.
->
-> Indicá cuántos registros contiene y qué tipos de análisis podemos realizar con esta información.
->
-> No modifiques los datos.
+```
+ Analizá el archivo adjunto.
+
+ Describí su estructura, identificá las columnas disponibles y explicá qué representa cada una.
+
+ Indicá cuántos registros contiene y qué tipos de análisis podemos realizar con esta información.
+
+ No modifiques los datos.
+```
 
 **Observá:**
 

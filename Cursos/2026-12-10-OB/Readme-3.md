@@ -16,6 +16,9 @@ Graficame el boxplot que vimos pero con seaborn
     * https://streamlit.io/
     * Para presentar los graficos
     * Te hostea online una pagina web sin costo
+      * https://share.streamlit.io/
+    * Ejemplo
+      * https://advanced-dashboard-demo.streamlit.app/
    
 ```
 Creame para presentar un  dashboard con strelamlit que pueda presetnar online (dame la url) que muestre el histograma, el heatmap, las barras horizontales y uno de los de pie

@@ -27,6 +27,11 @@ En este excel tengo el resultado de las predicciones realizadas por un modelo de
 * Le vamos a pedir al agente analista que me calcule las metricas
 
 ```
-
+Utiliza el excel para calcularme estas metricas para poder responder cuestiones de negocio
+  * Accuracy
+    * Precision
+    * Recall
+    * F1-score
+    * Matriz de confusión
 ```
-\
+

@@ -98,4 +98,5 @@ Generame una matriz de correlacion utilizando esas variables y mostramela tanto 
 ---
 # Break
 # Luego seguimos con ML
+- https://kahoot.it/?pin=6950168&refer_method=link
 ---

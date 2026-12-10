@@ -71,3 +71,24 @@ Analiza el archivo, mira que columnas tiene, que significa cada una...
 ```
 Elegime las columnas que seleccionarias del documento para generar una matriz de correlacion
 ```
+
+> El clientID claramente no me aporta nada para la matriz de correlacion
+
+* LA IA elige
+
+```
+Edad
+IngresoMensual
+SaldoPromedio
+GastoTarjeta
+AntiguedadCliente
+CantidadProductos
+TransaccionesMensuales
+PorcentajeEndeudamiento
+```
+
+* Vamos a generar la matriz de Correlacion
+
+```
+Generame una matriz de correlacion utilizando esas variables y mostramela tanto en un heatmap donde se vea claramente el valor y las leyendas como asi tambien en una matriz numerica de texto. Tambien quiero el codigo en python para generar dicha matriz.
+```

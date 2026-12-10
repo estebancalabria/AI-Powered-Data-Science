@@ -540,7 +540,7 @@ Generar con Matplotlib un grafico de barras horizontales con la suma de monto po
 * Prompt
 
 ```
-Gener un boxplot en MatPlotLiv que muestre la distribucion del monton entre sucursales. Identidicar medianas y valores atipicos.
+Gener un boxplot en MatPlotLiv que muestre la distribucion del monton entre sucursales. Identidicar medianas y valores atipicos. Lo queiro vertical, solo con las 5 sucursales que muevan mas dinero
 ```
 * Grafico
 

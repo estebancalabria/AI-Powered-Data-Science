@@ -17,7 +17,9 @@ Graficame el boxplot que vimos pero con seaborn
     * Para presentar los graficos
     * Te hostea online una pagina web sin costo
       * https://share.streamlit.io/
-    * Ejemplo
+    * El ejemplo que hicimos en clase
+      * https://app-demo-cwimwyera5nvwspvbq8fa8.streamlit.app/
+    * Otro Ejemplo
       * https://advanced-dashboard-demo.streamlit.app/
    
 ```
